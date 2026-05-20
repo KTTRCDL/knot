@@ -29,6 +29,20 @@ implementer → simplify pass → spec compliance review → code quality review
 
 ---
 
+## M2 — Command Contract + Theme Binding (in progress)
+
+### Phase 3 — Titlebar + Editor Theme Binding — DONE
+
+| Task | Status | Notes |
+|---|---|---|
+| 3.1 TitleBarStyle Overlay | DONE | `tauri.conf.json` window config updated |
+| 3.2 set_window_background command | DONE | Rust command + frontend wrapper + 3 tests + docs |
+| 3.3 CSS-var override layer | DONE | Crepe tokens in `.milkdown`, titlebar CSS vars, window sync in setMode, 2 visual snapshots |
+
+**Verification:** 48 frontend tests / 12 Rust tests / typecheck / lint / clippy / fmt / build -- all green.
+**Phase report:** `docs/dev-logs/M2/phase-03-theme-binding.md`
+**Fix:** Closes v0.0.1 feedback items #2 (titlebar always dark) and #3 (editor pane stays light in dark mode).
+
 ## M1 — Foundation (in progress)
 
 ### Phase 0 — Scaffold (manager) — DONE
