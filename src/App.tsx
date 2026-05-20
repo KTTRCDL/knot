@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Editor } from './editor/Editor';
 import { useDocumentStore } from './state/document';
+import { useThemeStore } from './state/theme';
 import { newDoc, openDoc, saveDoc, saveDocAs } from './state/actions';
 import { registerMenuEvents } from './menu/menuEvents';
-import { toggleTheme } from './styles/theme';
 import { safeAction } from './lib/safeAction';
 import type { Result, KnotError } from './io/result';
 import styles from './App.module.css';
@@ -35,12 +35,15 @@ export default function App() {
       if (result.ok) setEditorKey((k) => k + 1);
       return result;
     };
+    const setMode = useThemeStore.getState().setMode;
     const promise = registerMenuEvents({
       'menu.file.new': () => { void safeAction('New', () => remountAndRun(newDoc)); },
       'menu.file.open': () => { void safeAction('Open', () => remountAndRun(openDoc)); },
       'menu.file.save': () => { void safeAction('Save', () => saveDoc()); },
       'menu.file.save_as': () => { void safeAction('Save As', () => saveDocAs()); },
-      'menu.view.toggle_theme': () => toggleTheme(),
+      'view.theme.light': () => setMode('light'),
+      'view.theme.dark': () => setMode('dark'),
+      'view.theme.system': () => setMode('system'),
     });
     return () => {
       void promise.then((unlisten) => unlisten());
