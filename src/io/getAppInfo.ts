@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { Result, KnotError } from './result';
 
-export interface GetAppInfoInput {}
+export type GetAppInfoInput = Record<string, never>;
 
 export interface GetAppInfoOutput {
   version: string;
