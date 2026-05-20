@@ -1,0 +1,7 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`theme menu visual > snapshots dark mode 1`] = `"<div><div class="theme-status">Dark</div></div>"`;
+
+exports[`theme menu visual > snapshots light mode 1`] = `"<div><div class="theme-status">Light</div></div>"`;
+
+exports[`theme menu visual > snapshots system mode 1`] = `"<div><div class="theme-status">System</div></div>"`;

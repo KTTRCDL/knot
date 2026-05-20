@@ -6,6 +6,24 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./src/__tests__/setup.ts'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+          setupFiles: ['./src/__tests__/setup.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'visual',
+          include: ['tests/visual/**/*.test.ts'],
+          environment: 'happy-dom',
+          setupFiles: ['./tests/visual/setup.ts'],
+        },
+      },
+    ],
   },
 });
