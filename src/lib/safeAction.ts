@@ -7,6 +7,8 @@ const friendlyMessage = (label: string, e: KnotError): string => {
     case 'PermissionDenied': return `KNOT doesn't have permission to access ${e.path}.`;
     case 'InvalidInput': return `${label} failed: ${e.reason}`;
     case 'IoError': return `${label} failed: ${e.reason}`;
+    default:
+      return ((_exhaustiveCheck: never) => `${label} failed: unknown error`)(e);
   }
 };
 

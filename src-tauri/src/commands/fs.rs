@@ -82,7 +82,7 @@ pub async fn write_file_atomic(input: WriteFileInput) -> Result<WriteFileOutput,
 
     tokio::fs::rename(&tmp, &target).await.map_err(|e| {
         // Best-effort cleanup of stale temp.
-        let _ = std::fs::remove_file(&tmp);
+        let _ = tokio::fs::remove_file(&tmp).await;
         KnotError::IoError {
             reason: e.to_string(),
         }
