@@ -1,0 +1,40 @@
+/* KNOT math (KaTeX) renderer styles */
+
+.milkdown .katex {
+  font-size: 1.04em;
+  color: var(--crepe-color-on-background);
+}
+
+.milkdown .katex-display {
+  margin: 1em 0;
+  padding: 0.2em 0;
+  overflow-x: auto;
+}
+
+.milkdown .katex-display > .katex {
+  display: inline-block;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.knot-math-error {
+  color: var(--crepe-color-error);
+  font-size: 0.9em;
+  cursor: help;
+  vertical-align: super;
+}
+
+.knot-math-inline {
+  display: inline;
+  white-space: nowrap;
+}
+
+.knot-math-display {
+  display: block;
+  text-align: center;
+  padding: 0.5em 0;
+}
+
+.knot-math-display-content {
+  display: inline-block;
+}

@@ -1,0 +1,38 @@
+/* KNOT footnote renderer styles */
+
+.milkdown .footnote-ref {
+  font-size: 0.78em;
+  vertical-align: super;
+  color: var(--crepe-color-primary);
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 4px;
+  transition: background-color 80ms ease;
+}
+
+.milkdown .footnote-ref:hover {
+  background: var(--crepe-color-hover);
+}
+
+.milkdown .footnote-definitions {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--crepe-color-outline);
+  font-size: 0.9em;
+}
+
+.milkdown .footnote-definitions ol {
+  padding-left: 1.5em;
+}
+
+.milkdown .footnote-definition {
+  margin-bottom: 0.5em;
+  color: var(--crepe-color-on-surface);
+}
+
+.milkdown .footnote-popover {
+  max-width: 320px;
+  padding: 8px 12px;
+  font-size: 0.9em;
+  line-height: 1.4;
+}

@@ -1,0 +1,61 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`math renderer visual > snapshots display math in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="katex-display">
+            <span class="katex">\\int_0^1 x \\, dx</span>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`math renderer visual > snapshots display math in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="katex-display">
+            <span class="katex">\\int_0^1 x \\, dx</span>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`math renderer visual > snapshots inline math in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <p>Inline math: <span class="katex">E=mc^2</span></p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`math renderer visual > snapshots inline math in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <p>Inline math: <span class="katex">E=mc^2</span></p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

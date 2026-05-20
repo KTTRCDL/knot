@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`footnotes visual > snapshots footnote markers and definitions in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <p>Body text with a footnote.<sup class="footnote-ref" data-label="1">[1]</sup></p>
+          <div class="footnote-definitions">
+            <ol>
+              <li class="footnote-definition">The footnote content.</li>
+            </ol>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`footnotes visual > snapshots footnote markers and definitions in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <p>Body text with a footnote.<sup class="footnote-ref" data-label="1">[1]</sup></p>
+          <div class="footnote-definitions">
+            <ol>
+              <li class="footnote-definition">The footnote content.</li>
+            </ol>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

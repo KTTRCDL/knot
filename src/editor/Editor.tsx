@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Crepe } from '@milkdown/crepe';
+import { Crepe, CrepeFeature } from '@milkdown/crepe';
 import '@milkdown/crepe/theme/common/style.css';
 import '@milkdown/crepe/theme/frame.css';
+import { mathPlugin } from '../renderers/math';
+import { footnotePlugin } from '../renderers/footnotes';
 import styles from './Editor.module.css';
 
 /**
@@ -29,10 +31,21 @@ export function Editor({ initialContent, onChange }: EditorProps) {
   useEffect(() => {
     if (!ref.current) return;
     let cancelled = false;
+
     const crepe = new Crepe({
       root: ref.current,
       defaultValue: initialContent,
+      features: {
+        [CrepeFeature.Latex]: false, // we provide our own math plugin
+      },
     });
+
+    // Wire custom renderers. addFeature calls the feature function with the
+    // underlying Editor so it can use(...) additional Milkdown plugins.
+    crepe.addFeature((editor) => {
+      editor.use(mathPlugin).use(footnotePlugin);
+    });
+
     crepe.on((listener) => {
       listener.markdownUpdated((_ctx, markdown) => {
         if (cancelled) return;

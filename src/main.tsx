@@ -6,6 +6,8 @@ import './styles/theme-light.css';
 import './styles/theme-dark.css';
 import './styles/typography.css';
 import './styles/popovers.css';
+import './styles/math.css';
+import './styles/footnotes.css';
 import { syncThemeMenuToStore } from './menu/themeMenuSync';
 
 // Sync frontend theme changes back to the native menu registry.
