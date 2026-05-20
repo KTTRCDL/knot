@@ -24,8 +24,11 @@ let katexLoaded: Promise<typeof import('katex')> | null = null;
 function loadKatex(): Promise<typeof import('katex')> {
   if (!katexLoaded) {
     katexLoaded = (async () => {
-      await import('katex/dist/katex.min.css');
-      return import('katex');
+      const [, katex] = await Promise.all([
+        import('katex/dist/katex.min.css'),
+        import('katex'),
+      ]);
+      return katex;
     })();
   }
   return katexLoaded;

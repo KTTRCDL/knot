@@ -154,34 +154,70 @@ const remarkFootnotesPlugin: MilkdownPlugin = (ctx: Ctx) => {
 
 const footnoteRefView = $view(footnoteRefSchema, (): NodeViewConstructor => {
   return (node) => {
+    let currentLabel = node.attrs.label;
+    let currentCount = node.attrs.count;
+    let currentContentHtml = node.attrs.contentHtml;
+
     const dom = document.createElement('sup');
     dom.className = 'footnote-ref';
     dom.dataset.type = FN_REF_ID;
-    dom.dataset.label = node.attrs.label;
-    dom.dataset.count = String(node.attrs.count);
-    dom.dataset.contentHtml = node.attrs.contentHtml;
-    dom.textContent = `[${node.attrs.count}]`;
-    dom.title = node.attrs.contentHtml || `Footnote ${node.attrs.label}`;
+    dom.dataset.label = currentLabel;
+    dom.dataset.count = String(currentCount);
+    dom.dataset.contentHtml = currentContentHtml;
+    dom.textContent = `[${currentCount}]`;
+    dom.title = currentContentHtml || `Footnote ${currentLabel}`;
+
+    // ---- hover popover ----
+    let popoverEl: HTMLDivElement | null = null;
+
+    const showPopover = () => {
+      if (popoverEl || !currentContentHtml) return;
+      popoverEl = document.createElement('div');
+      popoverEl.className = 'footnote-popover';
+      popoverEl.textContent = currentContentHtml;
+
+      const editor = dom.closest('.milkdown');
+      if (editor) {
+        editor.appendChild(popoverEl);
+        const rect = dom.getBoundingClientRect();
+        const editorRect = editor.getBoundingClientRect();
+        popoverEl.style.left = `${rect.left - editorRect.left}px`;
+        popoverEl.style.top = `${rect.bottom - editorRect.top + 4}px`;
+      }
+    };
+
+    const hidePopover = () => {
+      if (popoverEl) {
+        popoverEl.remove();
+        popoverEl = null;
+      }
+    };
+
+    dom.addEventListener('mouseenter', showPopover);
+    dom.addEventListener('mouseleave', hidePopover);
+    // ---- end popover ----
 
     return {
       dom,
       update: (updatedNode) => {
         const changed =
-          updatedNode.attrs.label !== node.attrs.label ||
-          updatedNode.attrs.count !== node.attrs.count ||
-          updatedNode.attrs.contentHtml !== node.attrs.contentHtml;
+          updatedNode.attrs.label !== currentLabel ||
+          updatedNode.attrs.count !== currentCount ||
+          updatedNode.attrs.contentHtml !== currentContentHtml;
         if (changed) {
-          dom.dataset.label = updatedNode.attrs.label;
-          dom.dataset.count = String(updatedNode.attrs.count);
-          dom.dataset.contentHtml = updatedNode.attrs.contentHtml;
-          dom.textContent = `[${updatedNode.attrs.count}]`;
-          dom.title =
-            updatedNode.attrs.contentHtml ||
-            `Footnote ${updatedNode.attrs.label}`;
+          currentLabel = updatedNode.attrs.label;
+          currentCount = updatedNode.attrs.count;
+          currentContentHtml = updatedNode.attrs.contentHtml;
+          dom.dataset.label = currentLabel;
+          dom.dataset.count = String(currentCount);
+          dom.dataset.contentHtml = currentContentHtml;
+          dom.textContent = `[${currentCount}]`;
+          dom.title = currentContentHtml || `Footnote ${currentLabel}`;
         }
         return true;
       },
       destroy: () => {
+        hidePopover();
         dom.remove();
       },
     };
@@ -190,23 +226,28 @@ const footnoteRefView = $view(footnoteRefSchema, (): NodeViewConstructor => {
 
 const footnoteDefView = $view(footnoteDefSchema, (): NodeViewConstructor => {
   return (node) => {
+    let currentLabel = node.attrs.label;
+    let currentContentHtml = node.attrs.contentHtml;
+
     const dom = document.createElement('li');
     dom.className = 'footnote-definition';
     dom.dataset.type = FN_DEF_ID;
-    dom.dataset.label = node.attrs.label;
-    dom.dataset.contentHtml = node.attrs.contentHtml;
-    dom.textContent = node.attrs.contentHtml;
+    dom.dataset.label = currentLabel;
+    dom.dataset.contentHtml = currentContentHtml;
+    dom.textContent = currentContentHtml;
 
     return {
       dom,
       update: (updatedNode) => {
         const changed =
-          updatedNode.attrs.label !== node.attrs.label ||
-          updatedNode.attrs.contentHtml !== node.attrs.contentHtml;
+          updatedNode.attrs.label !== currentLabel ||
+          updatedNode.attrs.contentHtml !== currentContentHtml;
         if (changed) {
-          dom.dataset.label = updatedNode.attrs.label;
-          dom.dataset.contentHtml = updatedNode.attrs.contentHtml;
-          dom.textContent = updatedNode.attrs.contentHtml;
+          currentLabel = updatedNode.attrs.label;
+          currentContentHtml = updatedNode.attrs.contentHtml;
+          dom.dataset.label = currentLabel;
+          dom.dataset.contentHtml = currentContentHtml;
+          dom.textContent = currentContentHtml;
         }
         return true;
       },
