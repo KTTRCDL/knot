@@ -2,6 +2,9 @@ mod commands;
 pub mod error;
 mod menu;
 
+use std::sync::Mutex;
+use tauri::Manager;
+
 #[tauri::command]
 fn greet(name: &str) -> String {
     format!("Hello, {}! You've been greeted from Rust!", name)
@@ -14,8 +17,9 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .setup(|app| {
-            let menu = menu::build_menu(app.handle())?;
+            let (menu, registry) = menu::build_menu(app.handle())?;
             app.set_menu(menu)?;
+            app.manage(Mutex::new(registry));
             Ok(())
         })
         .on_menu_event(|app, event| {
@@ -26,6 +30,7 @@ pub fn run() {
             commands::fs::read_file,
             commands::fs::write_file_atomic,
             commands::fs::file_exists,
+            crate::menu::set_theme_mode,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
