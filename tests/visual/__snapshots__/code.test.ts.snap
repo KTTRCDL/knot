@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`code renderer visual > snapshots TypeScript highlighted code in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="shiki-wrapper">
+            <pre class="shiki light"><code><span style="color:#D73A49">const</span> x: <span style="color:#032F62">number</span> = <span style="color:#005CC5">1</span>;
+</code></pre>
+            <pre class="shiki dark"><code><span style="color:#F97583">const</span> x: <span style="color:#79B8FF">number</span> = <span style="color:#79B8FF">1</span>;
+</code></pre>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`code renderer visual > snapshots TypeScript highlighted code in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="shiki-wrapper">
+            <pre class="shiki light"><code><span style="color:#D73A49">const</span> x: <span style="color:#032F62">number</span> = <span style="color:#005CC5">1</span>;
+</code></pre>
+            <pre class="shiki dark"><code><span style="color:#F97583">const</span> x: <span style="color:#79B8FF">number</span> = <span style="color:#79B8FF">1</span>;
+</code></pre>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`code renderer visual > snapshots plain code block in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="shiki-wrapper">
+            <pre class="shiki light"><code>function hello() { return "world"; }</code></pre>
+            <pre class="shiki dark"><code>function hello() { return "world"; }</code></pre>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`code renderer visual > snapshots plain code block in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="shiki-wrapper">
+            <pre class="shiki light"><code>function hello() { return "world"; }</code></pre>
+            <pre class="shiki dark"><code>function hello() { return "world"; }</code></pre>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

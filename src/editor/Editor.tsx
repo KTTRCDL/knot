@@ -4,6 +4,8 @@ import '@milkdown/crepe/theme/common/style.css';
 import '@milkdown/crepe/theme/frame.css';
 import { mathPlugin } from '../renderers/math';
 import { footnotePlugin } from '../renderers/footnotes';
+import { mermaidPlugin } from '../renderers/mermaid';
+import { shikiPlugin } from '../renderers/shiki';
 import styles from './Editor.module.css';
 
 /**
@@ -43,7 +45,7 @@ export function Editor({ initialContent, onChange }: EditorProps) {
     // Wire custom renderers. addFeature calls the feature function with the
     // underlying Crepe instance so it can use(...) additional Milkdown plugins.
     crepe.addFeature((editor) => {
-      editor.use(mathPlugin).use(footnotePlugin);
+      editor.use(mathPlugin).use(footnotePlugin).use(mermaidPlugin).use(shikiPlugin);
     });
 
     crepe.on((listener) => {
