@@ -5,7 +5,6 @@ import './styles/tokens.css';
 import './styles/theme-light.css';
 import './styles/theme-dark.css';
 import './styles/typography.css';
-import './styles/titlebar.css';
 import { syncThemeMenuToStore } from './menu/themeMenuSync';
 
 // Sync frontend theme changes back to the native menu registry.
