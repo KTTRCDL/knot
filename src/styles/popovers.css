@@ -1,0 +1,107 @@
+/* M2 Phase 4: macOS-native popover styling for Crepe overlays.
+ *
+ * Targets all Crepe popover/overlay surfaces: block handle, slash menu,
+ * selection toolbar, link preview/edit, table cell button groups.
+ *
+ * NOTE: Crepe does NOT use tippy.js. Visibility is driven by
+ * [data-show='true']/[data-show='false'], NOT [data-state].
+ */
+
+/* === Base popover surface === */
+
+.milkdown .milkdown-block-handle,
+.milkdown .milkdown-slash-menu,
+.milkdown .milkdown-toolbar,
+.milkdown .milkdown-link-preview > .link-preview,
+.milkdown .milkdown-link-edit > .link-edit,
+.milkdown .milkdown-table-block .cell-handle .button-group {
+  background: var(--crepe-color-surface);
+  border: 1px solid var(--crepe-color-outline);
+  border-radius: 10px;
+  box-shadow: var(--crepe-shadow-2);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  font-family: var(--knot-font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--crepe-color-on-surface);
+  padding: 6px;
+}
+
+/* === Menu items === */
+
+.milkdown .milkdown-slash-menu .menu-groups .menu-group li,
+.milkdown .milkdown-toolbar .toolbar-item,
+.milkdown .milkdown-block-handle .operation-item {
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin: 2px 0;
+  cursor: default;
+  transition: background-color 80ms ease;
+}
+
+.milkdown .milkdown-slash-menu .menu-groups .menu-group li:hover,
+.milkdown .milkdown-slash-menu .menu-groups .menu-group li.hover,
+.milkdown .milkdown-toolbar .toolbar-item:hover,
+.milkdown .milkdown-block-handle .operation-item:hover {
+  background: var(--crepe-color-hover);
+}
+
+.milkdown .milkdown-slash-menu .menu-groups .menu-group li.active {
+  background: var(--crepe-color-selected);
+  color: var(--crepe-color-primary);
+}
+
+/* === Block handle "add" button === */
+
+.milkdown .milkdown-block-handle {
+  width: auto;
+  min-width: 22px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.milkdown .milkdown-block-handle .operation-item {
+  width: 22px;
+  height: 22px;
+  padding: 4px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--crepe-color-on-surface-variant);
+  transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.milkdown .milkdown-block-handle .operation-item:hover {
+  background: var(--crepe-color-hover);
+  color: var(--crepe-color-on-surface);
+  transform: scale(1.04);
+}
+
+/* === Scale-in animation matching macOS === */
+
+.milkdown .milkdown-slash-menu[data-show='true'],
+.milkdown .milkdown-toolbar[data-show='true'] {
+  animation: knot-popover-scale-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes knot-popover-scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milkdown .milkdown-slash-menu[data-show='true'],
+  .milkdown .milkdown-toolbar[data-show='true'] {
+    animation: none;
+  }
+
+  .milkdown .milkdown-block-handle .operation-item {
+    transition: none;
+  }
+}

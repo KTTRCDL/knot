@@ -1,0 +1,139 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`popovers visual > snapshots block-handle in dark mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-block-handle">
+        <div class="operation-item">+</div>
+        <div class="operation-item">::</div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots block-handle in light mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-block-handle">
+        <div class="operation-item">+</div>
+        <div class="operation-item">::</div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots link-tooltip in dark mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-link-preview" data-show="true">
+        <div class="link-preview">
+          <a class="link-display" href="https://example.com">https://example.com</a>
+          <div class="link-icon">E</div>
+        </div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots link-tooltip in light mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-link-preview" data-show="true">
+        <div class="link-preview">
+          <a class="link-display" href="https://example.com">https://example.com</a>
+          <div class="link-icon">E</div>
+        </div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots slash-menu in dark mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-slash-menu" data-show="true">
+        <div class="menu-groups">
+          <div class="menu-group">
+            <h6>Basic</h6>
+            <ul>
+              <li class="active">Heading</li>
+              <li>Code Block</li>
+              <li>Table</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots slash-menu in light mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-slash-menu" data-show="true">
+        <div class="menu-groups">
+          <div class="menu-group">
+            <h6>Basic</h6>
+            <ul>
+              <li class="active">Heading</li>
+              <li>Code Block</li>
+              <li>Table</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots toolbar in dark mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-toolbar" data-show="true">
+        <div class="toolbar-item active">B</div>
+        <div class="toolbar-item">I</div>
+        <div class="divider"></div>
+        <div class="toolbar-item">U</div>
+        <div class="toolbar-item">S</div>
+      </div>
+    </div>
+  
+</div>"
+`;
+
+exports[`popovers visual > snapshots toolbar in light mode 1`] = `
+"<div>
+
+  
+    <div class="milkdown">
+      <div class="milkdown-toolbar" data-show="true">
+        <div class="toolbar-item active">B</div>
+        <div class="toolbar-item">I</div>
+        <div class="divider"></div>
+        <div class="toolbar-item">U</div>
+        <div class="toolbar-item">S</div>
+      </div>
+    </div>
+  
+</div>"
+`;
