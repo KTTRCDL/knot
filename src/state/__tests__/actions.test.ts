@@ -16,9 +16,9 @@ beforeEach(() => {
 });
 
 describe('document actions', () => {
-  it('newDoc clears the store to an untitled empty doc', () => {
+  it('newDoc clears the store to an untitled empty doc', async () => {
     useDocumentStore.getState().open({ path: '/x.md', content: 'old' });
-    newDoc();
+    await newDoc();
     const s = useDocumentStore.getState();
     expect(s.path).toBeNull();
     expect(s.content).toBe('');

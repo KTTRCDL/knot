@@ -1,29 +1,16 @@
 import { useEffect, useState } from 'react';
-import { message } from '@tauri-apps/plugin-dialog';
 import { Editor } from './editor/Editor';
 import { useDocumentStore } from './state/document';
 import { newDoc, openDoc, saveDoc, saveDocAs } from './state/actions';
 import { registerMenuEvents } from './menu/menuEvents';
 import { toggleTheme } from './styles/theme';
+import { safeAction } from './lib/safeAction';
+import type { Result, KnotError } from './io/result';
 import styles from './App.module.css';
 
 const WELCOME = `# Welcome to KNOT
 
 KNOT is Not Only Typora. Start typing.`;
-
-// Wraps an action with a try/catch that surfaces errors to the user.
-// Phase 4 follow-up: actions reject on file I/O failures; without this
-// the rejection would be a silent uncaught promise.
-function safeAction(name: string, fn: () => Promise<void> | void): () => Promise<void> {
-  return async () => {
-    try {
-      await fn();
-    } catch (e) {
-      const detail = e instanceof Error ? e.message : String(e);
-      await message(`${name} failed: ${detail}`, { kind: 'error', title: 'KNOT' });
-    }
-  };
-}
 
 export default function App() {
   const path = useDocumentStore((s) => s.path);
@@ -41,15 +28,18 @@ export default function App() {
   }, [open]);
 
   useEffect(() => {
-    const remountAndRun = async (fn: () => Promise<void> | void): Promise<void> => {
-      await fn();
-      setEditorKey((k) => k + 1);
+    const remountAndRun = async (
+      fn: () => Promise<Result<void, KnotError>>
+    ): Promise<Result<void, KnotError>> => {
+      const result = await fn();
+      if (result.ok) setEditorKey((k) => k + 1);
+      return result;
     };
     const promise = registerMenuEvents({
-      'menu.file.new': safeAction('New', () => remountAndRun(newDoc)),
-      'menu.file.open': safeAction('Open', () => remountAndRun(openDoc)),
-      'menu.file.save': safeAction('Save', () => saveDoc()),
-      'menu.file.save_as': safeAction('Save As', () => saveDocAs()),
+      'menu.file.new': () => { void safeAction('New', () => remountAndRun(newDoc)); },
+      'menu.file.open': () => { void safeAction('Open', () => remountAndRun(openDoc)); },
+      'menu.file.save': () => { void safeAction('Save', () => saveDoc()); },
+      'menu.file.save_as': () => { void safeAction('Save As', () => saveDocAs()); },
       'menu.view.toggle_theme': () => toggleTheme(),
     });
     return () => {
