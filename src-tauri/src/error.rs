@@ -1,5 +1,5 @@
-use serde::Serialize;
 use schemars::JsonSchema;
+use serde::Serialize;
 
 #[derive(Debug, Serialize, JsonSchema, thiserror::Error)]
 #[serde(tag = "kind")]
@@ -18,9 +18,15 @@ impl From<std::io::Error> for KnotError {
     fn from(e: std::io::Error) -> Self {
         use std::io::ErrorKind;
         match e.kind() {
-            ErrorKind::NotFound => KnotError::NotFound { path: String::new() },
-            ErrorKind::PermissionDenied => KnotError::PermissionDenied { path: String::new() },
-            _ => KnotError::IoError { reason: e.to_string() },
+            ErrorKind::NotFound => KnotError::NotFound {
+                path: String::new(),
+            },
+            ErrorKind::PermissionDenied => KnotError::PermissionDenied {
+                path: String::new(),
+            },
+            _ => KnotError::IoError {
+                reason: e.to_string(),
+            },
         }
     }
 }
@@ -31,7 +37,9 @@ mod tests {
 
     #[test]
     fn not_found_serializes_with_kind_tag() {
-        let e = KnotError::NotFound { path: "/missing/file".to_string() };
+        let e = KnotError::NotFound {
+            path: "/missing/file".to_string(),
+        };
         let json = serde_json::to_string(&e).unwrap();
         assert!(json.contains(r#""kind":"NotFound""#));
         assert!(json.contains(r#""path":"/missing/file""#));
@@ -39,14 +47,16 @@ mod tests {
 
     #[test]
     fn permission_denied_serializes_with_kind_tag() {
-        let e = KnotError::PermissionDenied { path: "/private/x".to_string() };
+        let e = KnotError::PermissionDenied {
+            path: "/private/x".to_string(),
+        };
         let json = serde_json::to_string(&e).unwrap();
         assert!(json.contains(r#""kind":"PermissionDenied""#));
     }
 
     #[test]
     fn io_error_converts_via_from() {
-        let io_err = std::io::Error::new(std::io::ErrorKind::Other, "disk full");
+        let io_err = std::io::Error::other("disk full");
         let knot_err: KnotError = io_err.into();
         match knot_err {
             KnotError::IoError { reason } => assert!(reason.contains("disk full")),
