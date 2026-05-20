@@ -1,6 +1,6 @@
-use serde::{Deserialize, Serialize};
-use schemars::JsonSchema;
 use crate::error::KnotError;
+use schemars::JsonSchema;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Deserialize, Serialize, JsonSchema)]
 pub struct GetAppInfoInput {}
@@ -15,7 +15,11 @@ pub struct GetAppInfoOutput {
 pub async fn get_app_info(_input: GetAppInfoInput) -> Result<GetAppInfoOutput, KnotError> {
     Ok(GetAppInfoOutput {
         version: env!("CARGO_PKG_VERSION").to_string(),
-        build_profile: if cfg!(debug_assertions) { "debug".into() } else { "release".into() },
+        build_profile: if cfg!(debug_assertions) {
+            "debug".into()
+        } else {
+            "release".into()
+        },
     })
 }
 
@@ -30,7 +34,10 @@ mod tests {
         let output = result.unwrap();
         // Version matches Cargo.toml, profile is debug in test cfg
         assert!(!output.version.is_empty(), "version should not be empty");
-        assert!(output.version.split('.').count() == 3, "version should be semver");
+        assert!(
+            output.version.split('.').count() == 3,
+            "version should be semver"
+        );
         assert_eq!(output.build_profile, "debug");
     }
 
