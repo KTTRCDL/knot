@@ -10,15 +10,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.milkdown {
-  font-family: var(--knot-font-ui);
-  font-size: var(--knot-font-size);
-  line-height: var(--knot-line-height);
-  font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 .milkdown h1, .milkdown h2, .milkdown h3,
 .milkdown h4, .milkdown h5, .milkdown h6 {
   font-family: var(--knot-font-title);
