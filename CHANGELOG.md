@@ -9,6 +9,25 @@ All notable changes to KNOT are documented here. Format follows [Keep a Changelo
 - `mcp/` placeholder for the upcoming MCP server.
 - Open-source contributor guide (`docs/CONTRIBUTING.md`).
 
+## [0.1.0] — 2026-05-21
+
+### Added
+- Renderers: KaTeX math (inline + display), Mermaid diagrams, Shiki code highlighting, GFM tables with mouse-resize, task lists with interactive checkboxes, footnotes, YAML frontmatter.
+- Drop-in CSS theme system: drop `.css` files into `~/Library/Application Support/knot/themes/`, themes appear in the Themes menu, hot-reload on save.
+- Public theme variable contract documented in `docs/THEMES.md`.
+- MCP-ready command contract: all Rust commands now have typed input/output/error with the `KnotError` enum.
+- `get_app_info` introspection command.
+- Visual regression (`pnpm test:visual`), a11y axe-core (`pnpm test:a11y`), and bundle-size (`pnpm test:perf`) gates in CI.
+
+### Changed
+- View -> Toggle Light/Dark -> View -> Appearance with explicit Light / Dark / System radio items with check-mark indication.
+- Title bar now follows app theme.
+- Editor pane fully theme-aware (no more light editor in dark mode).
+- Crepe popovers (block-handle, slash menu, table controls, toolbar, link-tooltip, image-block) restyled with macOS-native vibrancy, SF Pro typography, native shadow, and scale-in animation.
+
+### Fixed
+- v0.0.1 issues: titlebar always dark, editor pane stays light when chrome is dark, toggle menu unclear, non-native popovers.
+
 ## [0.0.1] — 2026-05-19
 
 First public preview. macOS Apple Silicon.
@@ -34,5 +53,6 @@ First public preview. macOS Apple Silicon.
 - No math / diagram / syntax-highlighting renderers yet (planned for v0.0.2).
 - No file tree sidebar, find/replace, or export yet (planned for later milestones).
 
-[Unreleased]: https://github.com/KTTRCDL/knot/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/KTTRCDL/knot/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/KTTRCDL/knot/releases/tag/v0.1.0
 [0.0.1]: https://github.com/KTTRCDL/knot/releases/tag/v0.0.1

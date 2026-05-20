@@ -1,6 +1,6 @@
 [package]
 name = "knot"
-version = "0.0.1"
+version = "0.1.0"
 description = "KNOT is Not Only Typora — open-source vibe-coded Markdown editor for macOS."
 authors = ["KTTRCDL"]
 edition = "2021"
