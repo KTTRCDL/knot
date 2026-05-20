@@ -14,8 +14,10 @@
 .milkdown .milkdown-toolbar,
 .milkdown .milkdown-link-preview > .link-preview,
 .milkdown .milkdown-link-edit > .link-edit,
+.milkdown .milkdown-image-block .image-wrapper .operation,
+.milkdown .milkdown-image-block .image-edit,
 .milkdown .milkdown-table-block .cell-handle .button-group {
-  background: var(--crepe-color-surface);
+  background: color-mix(in srgb, var(--crepe-color-surface) 70%, transparent);
   border: 1px solid var(--crepe-color-outline);
   border-radius: 10px;
   box-shadow: var(--crepe-shadow-2);
@@ -101,7 +103,9 @@
     animation: none;
   }
 
-  .milkdown .milkdown-block-handle .operation-item {
+  .milkdown .milkdown-block-handle .operation-item,
+  .milkdown .milkdown-slash-menu .menu-groups .menu-group li,
+  .milkdown .milkdown-toolbar .toolbar-item {
     transition: none;
   }
 }
