@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { Result, KnotError } from './result';
+import { toKnotError } from './result';
 
 export interface WriteFileInput { path: string; content: string; }
 export interface WriteFileOutput { bytesWritten: number; }
@@ -13,7 +14,3 @@ export async function writeFile(input: WriteFileInput): Promise<Result<WriteFile
   }
 }
 
-function toKnotError(raw: unknown): KnotError {
-  if (raw && typeof raw === 'object' && 'kind' in raw) return raw as KnotError;
-  return { kind: 'IoError', reason: String(raw) };
-}

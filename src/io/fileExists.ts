@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { Result, KnotError } from './result';
+import { toKnotError } from './result';
 
 export interface FileExistsInput { path: string; }
 export interface FileExistsOutput { exists: boolean; }
@@ -13,7 +14,3 @@ export async function fileExists(input: FileExistsInput): Promise<Result<FileExi
   }
 }
 
-function toKnotError(raw: unknown): KnotError {
-  if (raw && typeof raw === 'object' && 'kind' in raw) return raw as KnotError;
-  return { kind: 'IoError', reason: String(raw) };
-}

@@ -15,3 +15,9 @@ export function ok<T>(value: T): Result<T, never> {
 export function err<E>(error: E): Result<never, E> {
   return { ok: false, error };
 }
+
+/** Normalize an unknown caught value into a KnotError. */
+export function toKnotError(raw: unknown): KnotError {
+  if (raw && typeof raw === 'object' && 'kind' in raw) return raw as KnotError;
+  return { kind: 'IoError', reason: String(raw) };
+}

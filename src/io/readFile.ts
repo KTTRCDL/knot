@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { Result, KnotError } from './result';
+import { toKnotError } from './result';
 
 export interface ReadFileInput { path: string; }
 export interface ReadFileOutput { content: string; }
@@ -13,7 +14,3 @@ export async function readFile(input: ReadFileInput): Promise<Result<ReadFileOut
   }
 }
 
-function toKnotError(raw: unknown): KnotError {
-  if (raw && typeof raw === 'object' && 'kind' in raw) return raw as KnotError;
-  return { kind: 'IoError', reason: String(raw) };
-}
