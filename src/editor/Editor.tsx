@@ -6,6 +6,8 @@ import { mathPlugin } from '../renderers/math';
 import { footnotePlugin } from '../renderers/footnotes';
 import { mermaidPlugin } from '../renderers/mermaid';
 import { shikiPlugin } from '../renderers/shiki';
+import { tablesPlugin } from '../renderers/tables';
+import { tasksPlugin } from '../renderers/tasks';
 import styles from './Editor.module.css';
 
 /**
@@ -45,7 +47,13 @@ export function Editor({ initialContent, onChange }: EditorProps) {
     // Wire custom renderers. addFeature calls the feature function with the
     // underlying Crepe instance so it can use(...) additional Milkdown plugins.
     crepe.addFeature((editor) => {
-      editor.use(mathPlugin).use(footnotePlugin).use(mermaidPlugin).use(shikiPlugin);
+      editor
+        .use(mathPlugin)
+        .use(footnotePlugin)
+        .use(mermaidPlugin)
+        .use(shikiPlugin)
+        .use(tablesPlugin)
+        .use(tasksPlugin);
     });
 
     crepe.on((listener) => {

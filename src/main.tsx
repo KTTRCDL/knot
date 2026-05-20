@@ -10,6 +10,8 @@ import './styles/math.css';
 import './styles/footnotes.css';
 import './styles/mermaid.css';
 import './styles/code.css';
+import './styles/tables.css';
+import './styles/tasks.css';
 import { syncThemeMenuToStore } from './menu/themeMenuSync';
 
 // Sync frontend theme changes back to the native menu registry.

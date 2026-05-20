@@ -1,0 +1,82 @@
+/* ---------------------------------------------------------------------------
+ * GFM table styling
+ *
+ * Tables are styled with the app's colour tokens for light/dark consistency.
+ * Column-resize handles are provided by prosemirror-tables' columnResizing
+ * plugin; they appear on hover near a column edge with a col-resize cursor.
+ * ------------------------------------------------------------------------- */
+
+.milkdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: 0.95em;
+}
+
+.milkdown th,
+.milkdown td {
+  border: 1px solid var(--crepe-color-outline);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.milkdown th {
+  background: var(--crepe-color-surface);
+  font-weight: 600;
+  color: var(--crepe-color-on-surface);
+}
+
+.milkdown tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--crepe-color-surface) 60%, transparent);
+}
+
+/* Column-resize handle — prosemirror-tables injects this */
+.milkdown .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--crepe-color-primary);
+  opacity: 0;
+  cursor: col-resize;
+  pointer-events: auto;
+}
+
+.milkdown .tableWrapper {
+  position: relative;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.milkdown table:hover .column-resize-handle {
+  opacity: 0.5;
+}
+
+.milkdown .column-resize-handle:hover,
+.milkdown .column-resize-handle:active {
+  opacity: 1;
+}
+
+/* Table drag handles from Crepe's built-in table feature */
+.milkdown .table-draghandle {
+  cursor: grab;
+  opacity: 0.4;
+  transition: opacity 120ms ease;
+}
+
+.milkdown .table-draghandle:hover {
+  opacity: 1;
+}
+
+/* GFM table alignment */
+.milkdown td[style*="text-align: center"],
+.milkdown th[style*="text-align: center"] {
+  text-align: center;
+}
+
+.milkdown td[style*="text-align: right"],
+.milkdown th[style*="text-align: right"] {
+  text-align: right;
+}

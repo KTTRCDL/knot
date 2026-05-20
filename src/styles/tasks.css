@@ -1,0 +1,89 @@
+/* ---------------------------------------------------------------------------
+ * Task list styling
+ *
+ * Interactive checkboxes on task list items. The list-item-block component
+ * from Crepe renders the checkbox icon; we style the wrapper and provide
+ * visual feedback for checked/unchecked + completed state.
+ * ------------------------------------------------------------------------- */
+
+.milkdown ul.task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.milkdown .milkdown-list-item-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 2px 0;
+}
+
+.milkdown .milkdown-list-item-block .label-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 80ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.milkdown .milkdown-list-item-block .label-wrapper:hover {
+  background: var(--crepe-color-hover);
+}
+
+.milkdown .milkdown-list-item-block .label-wrapper .label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+
+/* Unchecked box */
+.milkdown .milkdown-list-item-block .label-wrapper .label.unchecked {
+  color: var(--crepe-color-outline);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.milkdown .milkdown-list-item-block .label-wrapper:hover .label.unchecked {
+  color: var(--crepe-color-primary);
+}
+
+/* Checked box */
+.milkdown .milkdown-list-item-block .label-wrapper .label.checked {
+  color: var(--crepe-color-on-primary, #ffffff);
+  background: var(--crepe-color-primary);
+}
+
+/* Bullet / ordered list */
+.milkdown .milkdown-list-item-block .label-wrapper .label.bullet,
+.milkdown .milkdown-list-item-block .label-wrapper .label.ordered {
+  font-size: 0.85em;
+  color: var(--crepe-color-on-surface-variant);
+}
+
+/* Content area */
+.milkdown .milkdown-list-item-block .content-dom {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Completed task — muted + strikethrough */
+.milkdown .milkdown-list-item-block .label-wrapper .label.checked ~ .content-dom p {
+  text-decoration: line-through;
+  text-decoration-color: var(--crepe-color-on-surface-variant);
+  color: var(--crepe-color-on-surface-variant);
+}
+
+/* Read-only / non-editable state */
+.milkdown .milkdown-list-item-block .label-wrapper .label.readonly {
+  cursor: default;
+  opacity: 0.6;
+}

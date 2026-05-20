@@ -1,0 +1,79 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`table renderer visual > snapshots table in dark mode 1`] = `
+"<div>
+  
+    
+      <div class="milkdown">
+        <div class="tableWrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alice</td>
+                <td>Engineer</td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>Bob</td>
+                <td>Designer</td>
+                <td>Inactive</td>
+              </tr>
+              <tr>
+                <td>Carol</td>
+                <td>PM</td>
+                <td>Active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+  
+</div>"
+`;
+
+exports[`table renderer visual > snapshots table in light mode 1`] = `
+"<div>
+  
+    
+      <div class="milkdown">
+        <div class="tableWrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Alice</td>
+                <td>Engineer</td>
+                <td>Active</td>
+              </tr>
+              <tr>
+                <td>Bob</td>
+                <td>Designer</td>
+                <td>Inactive</td>
+              </tr>
+              <tr>
+                <td>Carol</td>
+                <td>PM</td>
+                <td>Active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+  
+</div>"
+`;
