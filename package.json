@@ -12,7 +12,8 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest --passWithNoTests",
     "test:visual": "vitest --project visual",
-    "test:visual:update": "vitest --project visual -u"
+    "test:visual:update": "vitest --project visual -u",
+    "test:perf": "vitest -- tests/perf/"
   },
   "dependencies": {
     "@milkdown/core": "^7.21.1",
