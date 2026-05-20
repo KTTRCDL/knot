@@ -1,5 +1,7 @@
 import { useDocumentStore } from './document';
-import { readFile, writeFile, pickFileToOpen, pickFileToSave } from '../io/io';
+import { readFile } from '../io/readFile';
+import { writeFile } from '../io/writeFile';
+import { pickFileToOpen, pickFileToSave } from '../io/dialogs';
 
 export function newDoc(): void {
   useDocumentStore.getState().reset();
@@ -8,8 +10,9 @@ export function newDoc(): void {
 export async function openDoc(): Promise<void> {
   const path = await pickFileToOpen();
   if (!path) return;
-  const content = await readFile(path);
-  useDocumentStore.getState().open({ path, content });
+  const result = await readFile({ path });
+  if (!result.ok) throw new Error(result.error.kind);
+  useDocumentStore.getState().open({ path, content: result.value.content });
 }
 
 export async function saveDoc(): Promise<void> {
@@ -19,7 +22,8 @@ export async function saveDoc(): Promise<void> {
     path = await pickFileToSave();
     if (!path) return;
   }
-  await writeFile(path, state.content);
+  const result = await writeFile({ path, content: state.content });
+  if (!result.ok) throw new Error(result.error.kind);
   useDocumentStore.setState({ path, dirty: false });
 }
 
@@ -31,6 +35,7 @@ export async function saveDocAs(): Promise<void> {
       : 'Untitled.md';
   const newPath = await pickFileToSave(defaultName);
   if (!newPath) return; // cancel — leave existing path intact
-  await writeFile(newPath, state.content);
+  const result = await writeFile({ path: newPath, content: state.content });
+  if (!result.ok) throw new Error(result.error.kind);
   useDocumentStore.setState({ path: newPath, dirty: false });
 }

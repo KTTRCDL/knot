@@ -1,14 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useDocumentStore } from '../document';
 
-vi.mock('../../io/io', () => ({
-  readFile: vi.fn(),
-  writeFile: vi.fn(),
-  pickFileToOpen: vi.fn(),
-  pickFileToSave: vi.fn(),
-}));
+vi.mock('../../io/readFile', () => ({ readFile: vi.fn() }));
+vi.mock('../../io/writeFile', () => ({ writeFile: vi.fn() }));
+vi.mock('../../io/dialogs', () => ({ pickFileToOpen: vi.fn(), pickFileToSave: vi.fn() }));
 
-import * as io from '../../io/io';
+import { readFile } from '../../io/readFile';
+import { writeFile } from '../../io/writeFile';
+import { pickFileToOpen, pickFileToSave } from '../../io/dialogs';
 import { newDoc, openDoc, saveDoc, saveDocAs } from '../actions';
 
 beforeEach(() => {
@@ -27,8 +26,8 @@ describe('document actions', () => {
   });
 
   it('openDoc shows dialog, reads file, populates store', async () => {
-    (io.pickFileToOpen as ReturnType<typeof vi.fn>).mockResolvedValue('/tmp/a.md');
-    (io.readFile as ReturnType<typeof vi.fn>).mockResolvedValue('# hi');
+    vi.mocked(pickFileToOpen).mockResolvedValue('/tmp/a.md');
+    vi.mocked(readFile).mockResolvedValue({ ok: true, value: { content: '# hi' } });
     await openDoc();
     const s = useDocumentStore.getState();
     expect(s.path).toBe('/tmp/a.md');
@@ -37,57 +36,61 @@ describe('document actions', () => {
   });
 
   it('openDoc does nothing when dialog is cancelled', async () => {
-    (io.pickFileToOpen as ReturnType<typeof vi.fn>).mockResolvedValue(null);
+    vi.mocked(pickFileToOpen).mockResolvedValue(null);
     await openDoc();
-    expect(io.readFile).not.toHaveBeenCalled();
+    expect(readFile).not.toHaveBeenCalled();
   });
 
   it('saveDoc writes to existing path when set', async () => {
     useDocumentStore.getState().open({ path: '/tmp/a.md', content: 'x' });
     useDocumentStore.getState().setContent('y');
+    vi.mocked(writeFile).mockResolvedValue({ ok: true, value: { bytesWritten: 1 } });
     await saveDoc();
-    expect(io.writeFile).toHaveBeenCalledWith('/tmp/a.md', 'y');
+    expect(writeFile).toHaveBeenCalledWith({ path: '/tmp/a.md', content: 'y' });
     expect(useDocumentStore.getState().dirty).toBe(false);
   });
 
   it('saveDoc shows save dialog when path is null, then writes', async () => {
     useDocumentStore.getState().setContent('hello');
-    (io.pickFileToSave as ReturnType<typeof vi.fn>).mockResolvedValue('/tmp/new.md');
+    vi.mocked(pickFileToSave).mockResolvedValue('/tmp/new.md');
+    vi.mocked(writeFile).mockResolvedValue({ ok: true, value: { bytesWritten: 5 } });
     await saveDoc();
-    expect(io.writeFile).toHaveBeenCalledWith('/tmp/new.md', 'hello');
+    expect(writeFile).toHaveBeenCalledWith({ path: '/tmp/new.md', content: 'hello' });
     expect(useDocumentStore.getState().path).toBe('/tmp/new.md');
     expect(useDocumentStore.getState().dirty).toBe(false);
   });
 
   it('saveDoc aborts when save dialog cancelled', async () => {
     useDocumentStore.getState().setContent('hello');
-    (io.pickFileToSave as ReturnType<typeof vi.fn>).mockResolvedValue(null);
+    vi.mocked(pickFileToSave).mockResolvedValue(null);
     await saveDoc();
-    expect(io.writeFile).not.toHaveBeenCalled();
+    expect(writeFile).not.toHaveBeenCalled();
   });
 
   it('saveDocAs writes to chosen path and updates store', async () => {
     useDocumentStore.getState().open({ path: '/tmp/old.md', content: 'data' });
-    (io.pickFileToSave as ReturnType<typeof vi.fn>).mockResolvedValue('/tmp/new.md');
+    vi.mocked(pickFileToSave).mockResolvedValue('/tmp/new.md');
+    vi.mocked(writeFile).mockResolvedValue({ ok: true, value: { bytesWritten: 4 } });
     await saveDocAs();
-    expect(io.writeFile).toHaveBeenCalledWith('/tmp/new.md', 'data');
+    expect(writeFile).toHaveBeenCalledWith({ path: '/tmp/new.md', content: 'data' });
     expect(useDocumentStore.getState().path).toBe('/tmp/new.md');
     expect(useDocumentStore.getState().dirty).toBe(false);
   });
 
   it('saveDocAs preserves existing path when dialog is cancelled', async () => {
     useDocumentStore.getState().open({ path: '/tmp/keep.md', content: 'data' });
-    (io.pickFileToSave as ReturnType<typeof vi.fn>).mockResolvedValue(null);
+    vi.mocked(pickFileToSave).mockResolvedValue(null);
     await saveDocAs();
-    expect(io.writeFile).not.toHaveBeenCalled();
+    expect(writeFile).not.toHaveBeenCalled();
     // Critical: path must NOT be cleared just because dialog was cancelled
     expect(useDocumentStore.getState().path).toBe('/tmp/keep.md');
   });
 
   it('saveDocAs defaults the dialog name to the current basename', async () => {
     useDocumentStore.getState().open({ path: '/Users/me/notes/Q3.md', content: 'data' });
-    (io.pickFileToSave as ReturnType<typeof vi.fn>).mockResolvedValue('/tmp/new.md');
+    vi.mocked(pickFileToSave).mockResolvedValue('/tmp/new.md');
+    vi.mocked(writeFile).mockResolvedValue({ ok: true, value: { bytesWritten: 4 } });
     await saveDocAs();
-    expect(io.pickFileToSave).toHaveBeenCalledWith('Q3.md');
+    expect(pickFileToSave).toHaveBeenCalledWith('Q3.md');
   });
 });

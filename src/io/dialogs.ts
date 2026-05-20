@@ -1,15 +1,6 @@
-import { invoke } from '@tauri-apps/api/core';
 import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
 
 const MD_FILTERS = [{ name: 'Markdown', extensions: ['md', 'markdown'] }];
-
-export async function readFile(path: string): Promise<string> {
-  return invoke<string>('read_file', { path });
-}
-
-export async function writeFile(path: string, content: string): Promise<void> {
-  await invoke<void>('write_file', { path, content });
-}
 
 export async function pickFileToOpen(): Promise<string | null> {
   const result = await openDialog({
