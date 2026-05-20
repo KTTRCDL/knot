@@ -24,6 +24,22 @@ export default defineConfig({
           setupFiles: ['./tests/visual/setup.ts'],
         },
       },
+      {
+        extends: true,
+        test: {
+          name: 'a11y',
+          include: ['tests/a11y/**/*.test.ts'],
+          environment: 'jsdom',
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'perf',
+          include: ['tests/perf/**/*.test.ts'],
+          environment: 'node',
+        },
+      },
     ],
   },
 });

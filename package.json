@@ -13,7 +13,8 @@
     "test": "vitest --passWithNoTests",
     "test:visual": "vitest --project visual",
     "test:visual:update": "vitest --project visual -u",
-    "test:perf": "vitest -- tests/perf/"
+    "test:perf": "vitest --project perf",
+    "test:a11y": "vitest --project a11y"
   },
   "dependencies": {
     "@milkdown/core": "^7.21.1",
@@ -52,6 +53,7 @@
     "@typescript-eslint/eslint-plugin": "^8.59.4",
     "@typescript-eslint/parser": "^8.59.4",
     "@vitejs/plugin-react": "^4.6.0",
+    "axe-core": "^4.11.4",
     "eslint": "^10.4.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
