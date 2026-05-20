@@ -41,7 +41,7 @@ export function Editor({ initialContent, onChange }: EditorProps) {
     });
 
     // Wire custom renderers. addFeature calls the feature function with the
-    // underlying Editor so it can use(...) additional Milkdown plugins.
+    // underlying Crepe instance so it can use(...) additional Milkdown plugins.
     crepe.addFeature((editor) => {
       editor.use(mathPlugin).use(footnotePlugin);
     });

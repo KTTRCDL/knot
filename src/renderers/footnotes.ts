@@ -6,6 +6,13 @@
  *  - `footnotePlugin` — Milkdown plugin array for footnote reference/definition rendering
  */
 
+import { $node, $view } from '@milkdown/utils';
+import type { Node } from '@milkdown/prose/model';
+import type { NodeViewConstructor } from '@milkdown/prose/view';
+import type { Ctx, MilkdownPlugin } from '@milkdown/ctx';
+import { remarkPluginsCtx } from '@milkdown/core';
+import remarkFootnotes from 'remark-footnotes';
+
 // ---------------------------------------------------------------------------
 //  Index helper
 // ---------------------------------------------------------------------------
@@ -31,13 +38,6 @@ export function indexFootnotes(definitions: Footnote[]): Map<string, Footnote> {
 // ---------------------------------------------------------------------------
 //  Milkdown plugin
 // ---------------------------------------------------------------------------
-
-import { $node, $view } from '@milkdown/utils';
-import type { Node } from '@milkdown/prose/model';
-import type { NodeViewConstructor } from '@milkdown/prose/view';
-import type { Ctx, MilkdownPlugin } from '@milkdown/ctx';
-import { remarkPluginsCtx } from '@milkdown/core';
-import remarkFootnotes from 'remark-footnotes';
 
 // Node type identifiers
 const FN_REF_ID = 'knot_footnote_ref';

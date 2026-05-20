@@ -7,6 +7,14 @@
  *  - `mathPlugin` — Milkdown plugin array for inline ($...$) and display ($$...$$) math
  */
 
+import { $node, $view, $inputRule } from '@milkdown/utils';
+import { InputRule } from '@milkdown/prose/inputrules';
+import type { Node } from '@milkdown/prose/model';
+import type { NodeViewConstructor } from '@milkdown/prose/view';
+import type { Ctx, MilkdownPlugin } from '@milkdown/ctx';
+import { remarkPluginsCtx } from '@milkdown/core';
+import remarkMath from 'remark-math';
+
 // ---------------------------------------------------------------------------
 //  Lazy KaTeX loader
 // ---------------------------------------------------------------------------
@@ -60,14 +68,6 @@ export async function renderMathInto(
 // ---------------------------------------------------------------------------
 //  Milkdown plugin
 // ---------------------------------------------------------------------------
-
-import { $node, $view, $inputRule } from '@milkdown/utils';
-import { InputRule } from '@milkdown/prose/inputrules';
-import type { Node } from '@milkdown/prose/model';
-import type { NodeViewConstructor } from '@milkdown/prose/view';
-import type { Ctx, MilkdownPlugin } from '@milkdown/ctx';
-import { remarkPluginsCtx } from '@milkdown/core';
-import remarkMath from 'remark-math';
 
 // Node type identifiers
 const MATH_INLINE_ID = 'knot_math_inline';
