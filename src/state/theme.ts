@@ -52,6 +52,20 @@ export const useThemeStore = create<ThemeState>((set) => ({
     if (typeof localStorage !== 'undefined')
       localStorage.setItem(STORAGE_KEY_MODE, mode);
     applyDomAttribute(mode);
+    // Sync native window background (best-effort, degrades gracefully in tests).
+    if (typeof window !== 'undefined') {
+      requestAnimationFrame(async () => {
+        try {
+          const bg = getComputedStyle(document.documentElement).getPropertyValue('--knot-bg').trim();
+          if (bg) {
+            const { setWindowBackground } = await import('../io/setWindowBackground');
+            void setWindowBackground({ color: bg });
+          }
+        } catch {
+          // Ignore — e.g., test environment without Tauri
+        }
+      });
+    }
   },
   setActiveThemeId: (id) => {
     set({ activeThemeId: id });

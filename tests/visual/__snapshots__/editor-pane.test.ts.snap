@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`editor pane visual > snapshots dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="editor">
+            <h1>Hello KNOT</h1>
+            <p>Inline <code>code</code>.</p>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`editor pane visual > snapshots light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="editor">
+            <h1>Hello KNOT</h1>
+            <p>Inline <code>code</code>.</p>
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

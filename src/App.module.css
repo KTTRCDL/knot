@@ -8,13 +8,14 @@
 }
 
 .titlebar {
-  height: 28px;
+  height: var(--knot-titlebar-h, 28px);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 12px;
   color: var(--knot-fg-muted);
-  border-bottom: 1px solid var(--knot-border);
+  background: var(--knot-titlebar-bg);
+  border-bottom: 1px solid var(--crepe-color-outline, var(--knot-border));
   -webkit-app-region: drag;
 }
 

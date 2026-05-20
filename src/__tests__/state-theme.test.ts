@@ -1,5 +1,11 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { useThemeStore, loadInitialMode } from '../state/theme';
+
+// Mock the window background sync to avoid Tauri dependency in tests.
+// setMode's requestAnimationFrame callback dynamically imports this module.
+vi.mock('../io/setWindowBackground', () => ({
+  setWindowBackground: vi.fn(),
+}));
 
 describe('theme store', () => {
   beforeEach(() => {
@@ -33,5 +39,11 @@ describe('theme store', () => {
     localStorage.setItem('knot.theme.mode', 'dark');
     const mode = loadInitialMode();
     expect(mode).toBe('dark');
+  });
+
+  it('setMode does not throw with window background sync', () => {
+    expect(() => useThemeStore.getState().setMode('dark')).not.toThrow();
+    expect(() => useThemeStore.getState().setMode('light')).not.toThrow();
+    expect(() => useThemeStore.getState().setMode('system')).not.toThrow();
   });
 });
