@@ -14,7 +14,11 @@ const STORAGE_KEY_THEME = 'knot.theme.activeThemeId';
 
 function applyDomAttribute(mode: ThemeMode): void {
   if (typeof document !== 'undefined') {
-    document.documentElement.setAttribute('data-theme', mode);
+    if (mode === 'system') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', mode);
+    }
   }
 }
 

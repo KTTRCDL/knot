@@ -18,10 +18,10 @@ describe('theme store', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 
-  it('setMode system sets data-theme="system"', () => {
+  it('setMode system removes data-theme attribute for CSS media-query fallback', () => {
     useThemeStore.getState().setMode('light');
     useThemeStore.getState().setMode('system');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('system');
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
 
   it('persists mode to localStorage', () => {
