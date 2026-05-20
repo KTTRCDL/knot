@@ -1,0 +1,38 @@
+/* ==========================================================================
+   KNOT Dark Theme (example)
+
+   A reference implementation showing a dark palette for KNOT's CSS variables.
+   Install by placing this file (or any user theme) at:
+     ~/Library/Application Support/knot/themes/knot-dark.css
+
+   See docs/THEMES.md for the full CSS variable contract.
+   ========================================================================== */
+
+:root {
+  /* ---- App chrome ---- */
+  --knot-bg:            #1c1c1f;
+  --knot-fg:            #ececf1;
+  --knot-titlebar-bg:   #1c1c1f;
+  --knot-titlebar-fg:   #ececf1;
+
+  /* ---- Crepe binding (dark palette) ---- */
+  --crepe-color-background:        #1c1c1f;
+  --crepe-color-surface:           #26262b;
+  --crepe-color-surface-low:       #2f2f35;
+  --crepe-color-on-background:     #ececf1;
+  --crepe-color-on-surface:        #ececf1;
+  --crepe-color-on-surface-variant: #b0b0bc;
+  --crepe-color-primary:           #5b8bf7;
+  --crepe-color-secondary:         #2f2f35;
+  --crepe-color-on-secondary:      #ececf1;
+  --crepe-color-inverse:           #ececf1;
+  --crepe-color-on-inverse:        #1c1c1f;
+  --crepe-color-hover:             rgba(255, 255, 255, 0.06);
+  --crepe-color-selected:          rgba(91, 139, 247, 0.22);
+  --crepe-color-inline-area:       #26262b;
+  --crepe-color-outline:           #3d3d44;
+  --crepe-color-inline-code:       #1d2f4d;
+  --crepe-color-error:             #ff6b6b;
+  --crepe-shadow-1:                0 1px 2px rgba(0, 0, 0, 0.40);
+  --crepe-shadow-2:                0 4px 16px rgba(0, 0, 0, 0.50);
+}
