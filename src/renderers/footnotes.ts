@@ -144,6 +144,7 @@ const remarkFootnotesPlugin: MilkdownPlugin = (ctx: Ctx) => {
       // Cast needed: remark-footnotes@4 uses unified@10/mdast@3 types
       // but Milkdown's remarkPluginsCtx expects unified@11/mdast@4 types.
       // At runtime the plugin works correctly regardless of version skew.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       { plugin: remarkFootnotes, options: {} } as any,
     ]);
   };
