@@ -26,6 +26,13 @@ export function loadInitialMode(): ThemeMode {
   if (typeof localStorage === 'undefined') return 'system';
   const raw = localStorage.getItem(STORAGE_KEY_MODE);
   if (raw === 'light' || raw === 'dark' || raw === 'system') return raw;
+  // Migration: read old M1 key
+  const old = localStorage.getItem('knot.theme');
+  if (old === 'light' || old === 'dark' || old === 'system') {
+    localStorage.setItem(STORAGE_KEY_MODE, old);
+    localStorage.removeItem('knot.theme');
+    return old;
+  }
   return 'system';
 }
 

@@ -2,7 +2,11 @@ import { invoke } from '@tauri-apps/api/core';
 import { useThemeStore, type ThemeMode } from '../state/theme';
 
 export function syncThemeMenuToStore(): () => void {
-  let last: ThemeMode = useThemeStore.getState().mode;
+  // Initial sync — menu starts with System checked but store may differ.
+  const current = useThemeStore.getState().mode;
+  void invoke('set_theme_mode', { input: { mode: current } }).catch(() => {});
+
+  let last: ThemeMode = current;
   return useThemeStore.subscribe((state) => {
     if (state.mode !== last) {
       last = state.mode;

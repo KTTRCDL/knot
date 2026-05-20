@@ -15,12 +15,16 @@ describe('themeMenuSync', () => {
     const unsub = syncThemeMenuToStore();
     useThemeStore.getState().setMode('dark');
     await new Promise((r) => setTimeout(r, 0));
-    expect(invoke).toHaveBeenCalledWith('set_theme_mode', { input: { mode: 'dark' } });
+    // First call is the initial sync; second is the mode change
+    expect(invoke).toHaveBeenLastCalledWith('set_theme_mode', { input: { mode: 'dark' } });
     unsub();
   });
 
-  it('does not call Rust if mode does not actually change', async () => {
+  it('does not call Rust again if mode does not actually change', async () => {
     const unsub = syncThemeMenuToStore();
+    expect(invoke).toHaveBeenCalledTimes(1); // initial sync
+    expect(invoke).toHaveBeenCalledWith('set_theme_mode', { input: { mode: 'system' } });
+    vi.mocked(invoke).mockClear();
     useThemeStore.getState().setMode('system');
     await new Promise((r) => setTimeout(r, 0));
     expect(invoke).not.toHaveBeenCalled();
