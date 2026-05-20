@@ -51,3 +51,24 @@ This document defines the contract every Tauri command in KNOT follows. The cont
 - **Errors:** `InvalidInput` (malformed hex) . `IoError` (window not found / native fail)
 - **Side effects:** updates Tauri main window background color
 - **MCP-readiness:** low-risk; expose as styling tool
+
+### `list_themes`
+- **Input:** `{}`
+- **Output:** `{ themes: [{ id, name, kind }] }`
+- **Errors:** none in practice
+- **Side effects:** scans `~/Library/Application Support/knot/themes/` for `.css` files
+- **MCP-readiness:** pure read, safe to expose
+
+### `read_theme_css`
+- **Input:** `{ id: String }` -- theme ID (e.g. `user-mytheme`)
+- **Output:** `{ css: String }` -- empty string for built-in themes
+- **Errors:** `NotFound` (unknown theme id) . `IoError` (read failure)
+- **Side effects:** reads CSS from disk; no writes
+- **MCP-readiness:** pure read, safe to expose
+
+### `start_theme_watcher`
+- **Input:** `{}`
+- **Output:** `{}`
+- **Errors:** `IoError` (cannot create themes dir / start watcher)
+- **Side effects:** spawns a background thread using `notify` crate; emits `theme-list-changed` Tauri event on filesystem changes in the themes directory (250 ms debounce)
+- **MCP-readiness:** fire-and-forget; no MCP exposure needed (app-internal)
