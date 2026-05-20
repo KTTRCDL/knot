@@ -64,6 +64,15 @@ export const useThemeStore = create<ThemeState>((set) => ({
         } catch {
           // Ignore — e.g., test environment without Tauri
         }
+        // Reset mermaid renderer (clear SVG cache + force re-init with new theme).
+        try {
+          const { resetMermaidForThemeChange } = await import(
+            '../renderers/mermaid'
+          );
+          resetMermaidForThemeChange();
+        } catch {
+          // Graceful if mermaid module is not available (e.g. test environment)
+        }
       });
     }
   },

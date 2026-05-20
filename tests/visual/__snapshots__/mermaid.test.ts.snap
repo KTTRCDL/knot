@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`mermaid renderer visual > snapshots mermaid block in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <pre spellcheck="false"><code class="language-mermaid">flowchart LR
+  A flowchart LR
+  A --&gt; B</code></pre>
+          <div class="mermaid-rendered">
+            <!-- mermaid SVG would be rendered here in the real app -->
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`mermaid renderer visual > snapshots mermaid block in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <pre spellcheck="false"><code class="language-mermaid">flowchart LR
+  A flowchart LR
+  A --&gt; B</code></pre>
+          <div class="mermaid-rendered">
+            <!-- mermaid SVG would be rendered here in the real app -->
+          </div>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

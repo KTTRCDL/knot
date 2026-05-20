@@ -1,0 +1,17 @@
+/* KNOT Mermaid diagram renderer styles */
+
+.milkdown .mermaid-rendered {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.milkdown .mermaid-rendered svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.knot-mermaid-error {
+  color: var(--crepe-color-error);
+  padding: 8px 12px;
+  font-size: 0.9em;
+}

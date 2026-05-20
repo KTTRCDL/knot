@@ -2,7 +2,7 @@
  * KNOT lazy-loaded Shiki code highlighting renderer.
  *
  * Provides:
- *  - `ensureLang(lang)` — lazy-load a Shiki grammar (cached)
+ *  - `ensureLang(lang)` — lazy-load a Shiki grammar (cached); returns highlighter
  *  - `renderCodeInto(target, code, lang, theme)` — render highlighted HTML
  *    into a DOM element
  *  - `shikiPlugin` — Milkdown prose plugin that replaces code_block nodes
@@ -22,7 +22,7 @@ let highlighterPromise: Promise<Highlighter> | null = null;
 const loadedLangs = new Set<string>();
 
 /** Built-in Shiki languages that need no explicit load. */
-const INTERNAL_LANGS = new Set([
+const BUILTIN_LANGS = new Set([
   'plaintext',
   'text',
   'txt',
@@ -46,12 +46,15 @@ function loadHighlighter(): Promise<Highlighter> {
 /**
  * Ensure a Shiki grammar is loaded for the given `lang`.
  * Built-in languages (plaintext, text, …) are skipped.
+ * Returns the highlighter instance for convenience.
  */
-export async function ensureLang(lang: string): Promise<void> {
-  if (loadedLangs.has(lang) || INTERNAL_LANGS.has(lang)) return;
-  const highlighter = await loadHighlighter();
-  await highlighter.loadLanguage(lang as never);
-  loadedLangs.add(lang);
+export async function ensureLang(lang: string): Promise<Highlighter> {
+  if (!loadedLangs.has(lang) && !BUILTIN_LANGS.has(lang)) {
+    const highlighter = await loadHighlighter();
+    await highlighter.loadLanguage(lang as never);
+    loadedLangs.add(lang);
+  }
+  return loadHighlighter();
 }
 
 /**
@@ -70,16 +73,20 @@ export async function renderCodeInto(
   theme: 'light' | 'dark' = 'light',
 ): Promise<void> {
   try {
-    await ensureLang(lang);
+    const highlighter = await ensureLang(lang);
+    const themeName = theme === 'dark' ? 'github-dark' : 'github-light';
+    target.innerHTML = highlighter.codeToHtml(code, {
+      lang,
+      theme: themeName,
+    });
   } catch {
-    lang = 'plaintext';
+    // Fall back to plaintext if the grammar failed to load
+    const highlighter = await loadHighlighter();
+    target.innerHTML = highlighter.codeToHtml(code, {
+      lang: 'plaintext',
+      theme: 'github-light',
+    });
   }
-  const highlighter = await loadHighlighter();
-  const themeName = theme === 'dark' ? 'github-dark' : 'github-light';
-  target.innerHTML = highlighter.codeToHtml(code, {
-    lang,
-    theme: themeName,
-  });
 }
 
 // ---------------------------------------------------------------------------
