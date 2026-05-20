@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`theme injection visual > snapshots DOM with injected dark user theme 1`] = `
+"<div>
+  
+    
+      <style id="knot-user-theme">:root { --knot-bg: #1c1c1f; --knot-fg: #ececf1; }</style>
+    
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <p>Hello theme world.</p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`theme injection visual > snapshots DOM with injected light user theme 1`] = `
+"<div>
+  
+    
+      <style id="knot-user-theme">:root { --knot-bg: #ffffff; --knot-fg: #1a1a1f; }</style>
+    
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <p>Hello theme world.</p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

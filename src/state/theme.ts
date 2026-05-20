@@ -44,7 +44,7 @@ export function loadInitialThemeId(): string {
 const initialMode = loadInitialMode();
 applyDomAttribute(initialMode);
 
-export const useThemeStore = create<ThemeState>((set) => ({
+export const useThemeStore = create<ThemeState>((set, get) => ({
   mode: initialMode,
   activeThemeId: loadInitialThemeId(),
   setMode: (mode) => {
@@ -75,10 +75,36 @@ export const useThemeStore = create<ThemeState>((set) => ({
         }
       });
     }
+    // Inject or clear user theme CSS (async, best-effort).
+    syncUserThemeCss(get().activeThemeId);
   },
   setActiveThemeId: (id) => {
     set({ activeThemeId: id });
     if (typeof localStorage !== 'undefined')
       localStorage.setItem(STORAGE_KEY_THEME, id);
+    syncUserThemeCss(id);
   },
 }));
+
+/** Load and inject CSS for a user theme, or clear injected CSS for built-in. */
+async function syncUserThemeCss(id: string): Promise<void> {
+  if (id.startsWith('user-') && typeof document !== 'undefined') {
+    try {
+      const { readThemeCss } = await import('../io/readThemeCss');
+      const result = await readThemeCss({ id });
+      if (result.ok) {
+        const { injectThemeCss } = await import('../themes/injectThemeCss');
+        injectThemeCss(result.value.css);
+      }
+    } catch {
+      // Graceful degradation in test or non-Tauri environments.
+    }
+  } else if (typeof document !== 'undefined') {
+    try {
+      const { clearThemeCss } = await import('../themes/injectThemeCss');
+      clearThemeCss();
+    } catch {
+      // Ignore.
+    }
+  }
+}
