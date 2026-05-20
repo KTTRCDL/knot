@@ -30,6 +30,7 @@ pub fn run() {
             commands::fs::read_file,
             commands::fs::write_file_atomic,
             commands::fs::file_exists,
+            commands::window::set_window_background,
             crate::menu::set_theme_mode,
         ])
         .run(tauri::generate_context!())

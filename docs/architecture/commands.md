@@ -44,3 +44,10 @@ This document defines the contract every Tauri command in KNOT follows. The cont
 - **Errors:** none in practice (returns `exists: false` for missing paths)
 - **Side effects:** none
 - **MCP-readiness:** pure read
+
+### `set_window_background`
+- **Input:** `{ color: String }` -- hex `#RRGGBB` or `#RRGGBBAA`
+- **Output:** `{}`
+- **Errors:** `InvalidInput` (malformed hex) . `IoError` (window not found / native fail)
+- **Side effects:** updates Tauri main window background color
+- **MCP-readiness:** low-risk; expose as styling tool
