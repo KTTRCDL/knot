@@ -54,4 +54,6 @@ jobs:
         with:
           workspaces: src-tauri
       - run: pnpm install --frozen-lockfile
+      - run: pnpm vite build
+      - run: pnpm test:perf
       - run: pnpm tauri build --no-bundle
