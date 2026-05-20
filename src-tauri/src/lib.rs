@@ -34,6 +34,7 @@ pub fn run() {
             commands::theme::list_themes,
             commands::theme::read_theme_css,
             commands::theme::start_theme_watcher,
+            commands::info::get_app_info,
             crate::menu::set_theme_mode,
         ])
         .run(tauri::generate_context!())

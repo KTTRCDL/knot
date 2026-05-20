@@ -72,3 +72,10 @@ This document defines the contract every Tauri command in KNOT follows. The cont
 - **Errors:** `IoError` (cannot create themes dir / start watcher)
 - **Side effects:** spawns a background thread using `notify` crate; emits `theme-list-changed` Tauri event on filesystem changes in the themes directory (250 ms debounce)
 - **MCP-readiness:** fire-and-forget; no MCP exposure needed (app-internal)
+
+### `get_app_info`
+- **Input:** `{}`
+- **Output:** `{ version: String, build_profile: String }`
+- **Errors:** none in practice
+- **Side effects:** none; reads compile-time constants and compile-time cfg flags
+- **MCP-readiness:** pure introspection, safe to expose
