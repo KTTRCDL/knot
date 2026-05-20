@@ -1,24 +1,41 @@
 body {
-  font-family: var(--knot-font-body);
+  font-family: var(--knot-font-ui);
   font-size: var(--knot-font-size);
   line-height: var(--knot-line-height);
   color: var(--knot-fg);
   background: var(--knot-bg);
   margin: 0;
+  font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .milkdown {
-  font-family: var(--knot-font-body);
+  font-family: var(--knot-font-ui);
   font-size: var(--knot-font-size);
   line-height: var(--knot-line-height);
+  font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.milkdown h1 { font-size: 2.2em; font-weight: 700; margin: 1.2em 0 0.6em; }
-.milkdown h2 { font-size: 1.6em; font-weight: 700; margin: 1.1em 0 0.5em; }
-.milkdown h3 { font-size: 1.3em; font-weight: 600; margin: 1em 0 0.4em; }
-.milkdown h4 { font-size: 1.1em; font-weight: 600; margin: 1em 0 0.3em; }
+.milkdown h1, .milkdown h2, .milkdown h3,
+.milkdown h4, .milkdown h5, .milkdown h6 {
+  font-family: var(--knot-font-title);
+  font-weight: 600;
+  letter-spacing: -0.011em;
+}
+
+.milkdown h1 { font-size: 2.2em; margin: 1.2em 0 0.6em; }
+.milkdown h2 { font-size: 1.6em; margin: 1.1em 0 0.5em; }
+.milkdown h3 { font-size: 1.3em; margin: 1em 0 0.4em; }
+.milkdown h4 { font-size: 1.1em; margin: 1em 0 0.3em; }
 .milkdown p { margin: 0.6em 0; }
-.milkdown code { font-family: var(--knot-font-mono); background: var(--knot-code-bg); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.92em; }
+.milkdown code, .milkdown pre {
+  font-family: var(--knot-font-mono);
+  font-feature-settings: 'liga' 0;
+}
+.milkdown code { background: var(--knot-code-bg); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.92em; }
 .milkdown pre { background: var(--knot-code-bg); padding: 1em; border-radius: var(--knot-radius); overflow-x: auto; }
 .milkdown blockquote { border-left: 3px solid var(--knot-border); padding-left: 1em; color: var(--knot-fg-muted); margin: 1em 0; }
 .milkdown a { color: var(--knot-accent); text-decoration: none; }

@@ -1,7 +1,8 @@
 :root {
   --knot-font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
   --knot-font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  --knot-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
+  --knot-font-ui: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --knot-font-title: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --knot-radius: 6px;
   --knot-pad-h: 4rem;
   --knot-pad-v: 2rem;
@@ -42,6 +43,9 @@
   --crepe-color-error: #c0392b;
   --crepe-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06);
   --crepe-shadow-2: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --crepe-font-default: var(--knot-font-ui);
+  --crepe-font-title: var(--knot-font-title);
+  --crepe-font-code: var(--knot-font-mono);
 }
 
 /* Dark crepe values — explicit dark mode AND system-preference dark mode.
