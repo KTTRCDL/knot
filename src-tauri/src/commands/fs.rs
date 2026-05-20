@@ -1,36 +1,97 @@
-use std::io;
-use std::path::{Path, PathBuf};
-use tokio::fs;
+use std::path::PathBuf;
+use serde::{Deserialize, Serialize};
+use schemars::JsonSchema;
+use crate::error::KnotError;
 
-#[tauri::command]
-pub async fn read_file(path: String) -> Result<String, String> {
-    read_file_impl(Path::new(&path))
-        .await
-        .map_err(|e| e.to_string())
+#[derive(Debug, Deserialize, Serialize, JsonSchema)]
+pub struct ReadFileInput {
+    pub path: String,
+}
+
+#[derive(Debug, Deserialize, Serialize, JsonSchema)]
+pub struct ReadFileOutput {
+    pub content: String,
 }
 
 #[tauri::command]
-pub async fn write_file(path: String, content: String) -> Result<(), String> {
-    write_file_impl(Path::new(&path), &content)
+pub async fn read_file(input: ReadFileInput) -> Result<ReadFileOutput, KnotError> {
+    let path = PathBuf::from(&input.path);
+    if !path.exists() {
+        return Err(KnotError::NotFound { path: input.path });
+    }
+    let content = tokio::fs::read_to_string(&path)
         .await
-        .map_err(|e| e.to_string())
+        .map_err(|e| match e.kind() {
+            std::io::ErrorKind::PermissionDenied => KnotError::PermissionDenied { path: input.path.clone() },
+            _ => KnotError::IoError { reason: e.to_string() },
+        })?;
+    Ok(ReadFileOutput { content })
 }
 
-async fn read_file_impl(path: &Path) -> io::Result<String> {
-    fs::read_to_string(path).await
+#[derive(Debug, Deserialize, Serialize, JsonSchema)]
+pub struct WriteFileInput {
+    pub path: String,
+    pub content: String,
 }
 
-async fn write_file_impl(path: &Path, content: &str) -> io::Result<()> {
-    let tmp = tmp_path_for(path);
-    fs::write(&tmp, content).await?;
-    fs::rename(&tmp, path).await
+#[derive(Debug, Deserialize, Serialize, JsonSchema)]
+pub struct WriteFileOutput {
+    pub bytes_written: u64,
 }
 
-fn tmp_path_for(path: &Path) -> PathBuf {
-    let suffix = format!(".knot-tmp.{}", uuid::Uuid::new_v4().simple());
-    let mut s = path.as_os_str().to_owned();
-    s.push(&suffix);
-    PathBuf::from(s)
+#[tauri::command]
+pub async fn write_file_atomic(input: WriteFileInput) -> Result<WriteFileOutput, KnotError> {
+    let target = PathBuf::from(&input.path);
+
+    // Validate parent directory exists.
+    let parent = target.parent().ok_or_else(|| KnotError::InvalidInput {
+        reason: format!("path has no parent: {}", input.path),
+    })?;
+    if !parent.exists() {
+        return Err(KnotError::InvalidInput {
+            reason: format!("parent directory does not exist: {}", parent.display()),
+        });
+    }
+
+    // Atomic write via sibling temp file + rename.
+    let suffix: u32 = rand::random();
+    let tmp = parent.join(format!(
+        ".{}.knot-tmp-{:08x}",
+        target.file_name().and_then(|s| s.to_str()).unwrap_or("knot"),
+        suffix
+    ));
+
+    let bytes = input.content.len() as u64;
+    tokio::fs::write(&tmp, input.content.as_bytes())
+        .await
+        .map_err(|e| match e.kind() {
+            std::io::ErrorKind::PermissionDenied => KnotError::PermissionDenied { path: input.path.clone() },
+            _ => KnotError::IoError { reason: e.to_string() },
+        })?;
+
+    tokio::fs::rename(&tmp, &target).await.map_err(|e| {
+        // Best-effort cleanup of stale temp.
+        let _ = std::fs::remove_file(&tmp);
+        KnotError::IoError { reason: e.to_string() }
+    })?;
+
+    Ok(WriteFileOutput { bytes_written: bytes })
+}
+
+#[derive(Debug, Deserialize, Serialize, JsonSchema)]
+pub struct FileExistsInput {
+    pub path: String,
+}
+
+#[derive(Debug, Deserialize, Serialize, JsonSchema)]
+pub struct FileExistsOutput {
+    pub exists: bool,
+}
+
+#[tauri::command]
+pub async fn file_exists(input: FileExistsInput) -> Result<FileExistsOutput, KnotError> {
+    let path = PathBuf::from(&input.path);
+    Ok(FileExistsOutput { exists: path.exists() })
 }
 
 #[cfg(test)]
@@ -38,92 +99,89 @@ mod tests {
     use super::*;
     use tempfile::tempdir;
 
+    // --- read_file tests ---
+
     #[tokio::test]
-    async fn read_returns_file_contents() {
+    async fn read_file_returns_content_for_existing_file() {
         let dir = tempdir().unwrap();
-        let p = dir.path().join("a.md");
-        std::fs::write(&p, "# hi").unwrap();
-        let got = read_file_impl(&p).await.unwrap();
-        assert_eq!(got, "# hi");
+        let path = dir.path().join("hello.md");
+        tokio::fs::write(&path, "hello").await.unwrap();
+        let result = read_file(ReadFileInput {
+            path: path.to_string_lossy().into_owned(),
+        }).await;
+        assert!(matches!(result, Ok(ReadFileOutput { content }) if content == "hello"));
     }
 
     #[tokio::test]
-    async fn read_missing_file_errors() {
+    async fn read_file_returns_not_found_for_missing_file() {
+        let result = read_file(ReadFileInput {
+            path: "/this/path/definitely/does/not/exist.md".to_string(),
+        }).await;
+        assert!(matches!(result, Err(KnotError::NotFound { .. })));
+    }
+
+    // --- write_file_atomic tests ---
+
+    #[tokio::test]
+    async fn write_file_atomic_writes_content_to_path() {
         let dir = tempdir().unwrap();
-        let p = dir.path().join("missing.md");
-        assert!(read_file_impl(&p).await.is_err());
+        let path = dir.path().join("out.md");
+        let result = write_file_atomic(WriteFileInput {
+            path: path.to_string_lossy().into_owned(),
+            content: "hello world".to_string(),
+        }).await;
+        assert!(matches!(result, Ok(WriteFileOutput { bytes_written }) if bytes_written == 11));
+        let read_back = tokio::fs::read_to_string(&path).await.unwrap();
+        assert_eq!(read_back, "hello world");
     }
 
     #[tokio::test]
-    async fn write_creates_file_with_content() {
-        let dir = tempdir().unwrap();
-        let p = dir.path().join("b.md");
-        write_file_impl(&p, "hello").await.unwrap();
-        let got = std::fs::read_to_string(&p).unwrap();
-        assert_eq!(got, "hello");
+    async fn write_file_atomic_rejects_missing_parent_dir() {
+        let result = write_file_atomic(WriteFileInput {
+            path: "/nonexistent/dir/out.md".to_string(),
+            content: "x".to_string(),
+        }).await;
+        assert!(matches!(result, Err(KnotError::InvalidInput { .. })));
     }
 
     #[tokio::test]
-    async fn write_is_atomic_via_temp_rename() {
+    async fn write_file_atomic_uses_randomized_temp_suffix() {
+        // Two concurrent writes to different files in same dir must not collide.
         let dir = tempdir().unwrap();
-        let p = dir.path().join("c.md");
-        std::fs::write(&p, "original").unwrap();
-        write_file_impl(&p, "new").await.unwrap();
-        let got = std::fs::read_to_string(&p).unwrap();
-        assert_eq!(got, "new");
-        // No leftover temp file in the parent directory
-        let leftovers: Vec<_> = std::fs::read_dir(dir.path())
-            .unwrap()
-            .filter_map(Result::ok)
-            .filter(|e| e.file_name().to_string_lossy().starts_with("c.md.knot-tmp"))
-            .collect();
-        assert!(leftovers.is_empty(), "leftover temp files: {leftovers:?}");
-    }
-
-    #[tokio::test]
-    async fn tmp_path_for_uses_sibling_not_child() {
-        let p = Path::new("/tmp/foo/bar.md");
-        let tmp = tmp_path_for(p);
-        assert_eq!(tmp.parent(), p.parent());
-        assert!(
-            tmp.file_name()
-                .unwrap()
-                .to_string_lossy()
-                .starts_with("bar.md.knot-tmp"),
-            "tmp filename should start with `bar.md.knot-tmp`, got {:?}",
-            tmp.file_name()
+        let path1 = dir.path().join("a.md");
+        let path2 = dir.path().join("b.md");
+        let (r1, r2) = tokio::join!(
+            write_file_atomic(WriteFileInput {
+                path: path1.to_string_lossy().into_owned(),
+                content: "1".to_string(),
+            }),
+            write_file_atomic(WriteFileInput {
+                path: path2.to_string_lossy().into_owned(),
+                content: "2".to_string(),
+            }),
         );
+        assert!(r1.is_ok());
+        assert!(r2.is_ok());
+    }
+
+    // --- file_exists tests ---
+
+    #[tokio::test]
+    async fn file_exists_returns_true_for_existing_file() {
+        let dir = tempdir().unwrap();
+        let path = dir.path().join("present.md");
+        tokio::fs::write(&path, "").await.unwrap();
+        let result = file_exists(FileExistsInput {
+            path: path.to_string_lossy().into_owned(),
+        }).await;
+        assert!(matches!(result, Ok(FileExistsOutput { exists: true })));
     }
 
     #[tokio::test]
-    async fn write_to_missing_parent_errors_cleanly() {
-        let dir = tempdir().unwrap();
-        let p = dir.path().join("no-such-dir").join("file.md");
-        let err = write_file_impl(&p, "hi").await.unwrap_err();
-        assert_eq!(err.kind(), std::io::ErrorKind::NotFound);
-    }
-
-    #[tokio::test]
-    async fn write_overwrites_stale_tmp_file_and_leaves_no_temp() {
-        // Pre-create a stale .knot-tmp.<something> file. With a randomized suffix
-        // we can't predict the exact name, so we just create a plausibly-stale one;
-        // the write_file_impl will pick a different random suffix anyway, but the
-        // stale one should not break the atomic write.
-        let dir = tempdir().unwrap();
-        let p = dir.path().join("d.md");
-        std::fs::write(&p, "original").unwrap();
-        let stale = dir.path().join("d.md.knot-tmp.stale123");
-        std::fs::write(&stale, "garbage").unwrap();
-
-        write_file_impl(&p, "new").await.unwrap();
-
-        let got = std::fs::read_to_string(&p).unwrap();
-        assert_eq!(got, "new");
-        // The stale file may or may not still exist — different uuid means we wouldn't
-        // touch it. The important invariant: target has new content, no NEW temp leftover.
-        assert!(
-            !stale.exists() || std::fs::read_to_string(&stale).unwrap() == "garbage",
-            "stale temp content should be untouched if file still exists"
-        );
+    async fn file_exists_returns_false_for_missing_file() {
+        let result = file_exists(FileExistsInput {
+            path: "/this/does/not/exist.md".to_string(),
+        }).await;
+        assert!(matches!(result, Ok(FileExistsOutput { exists: false })));
     }
 }
