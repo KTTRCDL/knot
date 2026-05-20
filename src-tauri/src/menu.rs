@@ -2,9 +2,7 @@ use std::sync::Mutex;
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use tauri::menu::{
-    CheckMenuItem, Menu, MenuBuilder, MenuItem, PredefinedMenuItem, SubmenuBuilder,
-};
+use tauri::menu::{CheckMenuItem, Menu, MenuBuilder, MenuItem, PredefinedMenuItem, SubmenuBuilder};
 use tauri::{AppHandle, Emitter, Manager, Wry};
 
 use crate::error::KnotError;
@@ -84,30 +82,12 @@ pub fn build_menu(app: &AppHandle) -> tauri::Result<(Menu<Wry>, MenuRegistry)> {
         .build()?;
 
     // Theme check items
-    let theme_light = CheckMenuItem::with_id(
-        app,
-        "view.theme.light",
-        "Light",
-        true,
-        false,
-        None::<&str>,
-    )?;
-    let theme_dark = CheckMenuItem::with_id(
-        app,
-        "view.theme.dark",
-        "Dark",
-        true,
-        false,
-        None::<&str>,
-    )?;
-    let theme_system = CheckMenuItem::with_id(
-        app,
-        "view.theme.system",
-        "System",
-        true,
-        true,
-        None::<&str>,
-    )?;
+    let theme_light =
+        CheckMenuItem::with_id(app, "view.theme.light", "Light", true, false, None::<&str>)?;
+    let theme_dark =
+        CheckMenuItem::with_id(app, "view.theme.dark", "Dark", true, false, None::<&str>)?;
+    let theme_system =
+        CheckMenuItem::with_id(app, "view.theme.system", "System", true, true, None::<&str>)?;
 
     let appearance_submenu = SubmenuBuilder::new(app, "Appearance")
         .item(&theme_light)
@@ -156,9 +136,11 @@ pub async fn set_theme_mode(
     let registry = state.lock().map_err(|_| KnotError::IoError {
         reason: "menu registry mutex poisoned".to_string(),
     })?;
-    registry.set_theme_mode(input.mode).map_err(|e| KnotError::IoError {
-        reason: e.to_string(),
-    })?;
+    registry
+        .set_theme_mode(input.mode)
+        .map_err(|e| KnotError::IoError {
+            reason: e.to_string(),
+        })?;
     Ok(SetThemeModeOutput {})
 }
 
