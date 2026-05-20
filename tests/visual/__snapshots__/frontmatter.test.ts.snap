@@ -1,0 +1,95 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`frontmatter renderer visual > snapshots collapsed frontmatter in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="frontmatter-block">
+            <span class="frontmatter-summary">3 fields</span>
+          </div>
+          <h1>My Post</h1>
+          <p>Content goes here.</p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`frontmatter renderer visual > snapshots collapsed frontmatter in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="frontmatter-block">
+            <span class="frontmatter-summary">3 fields</span>
+          </div>
+          <h1>My Post</h1>
+          <p>Content goes here.</p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`frontmatter renderer visual > snapshots expanded frontmatter in dark mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="frontmatter-block expanded">
+            <div class="frontmatter-field">
+              <span class="frontmatter-key">title</span>
+              <span class="frontmatter-value">My Post</span>
+            </div>
+            <div class="frontmatter-field">
+              <span class="frontmatter-key">created</span>
+              <span class="frontmatter-value">2026-05-21</span>
+            </div>
+            <div class="frontmatter-field">
+              <span class="frontmatter-key">tags</span>
+              <span class="frontmatter-value">["dev","js"]</span>
+            </div>
+          </div>
+          <h1>My Post</h1>
+          <p>Content goes here.</p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;
+
+exports[`frontmatter renderer visual > snapshots expanded frontmatter in light mode 1`] = `
+"<div>
+  
+    
+      <main class="knot-content">
+        <div class="milkdown">
+          <div class="frontmatter-block expanded">
+            <div class="frontmatter-field">
+              <span class="frontmatter-key">title</span>
+              <span class="frontmatter-value">My Post</span>
+            </div>
+            <div class="frontmatter-field">
+              <span class="frontmatter-key">created</span>
+              <span class="frontmatter-value">2026-05-21</span>
+            </div>
+            <div class="frontmatter-field">
+              <span class="frontmatter-key">tags</span>
+              <span class="frontmatter-value">["dev","js"]</span>
+            </div>
+          </div>
+          <h1>My Post</h1>
+          <p>Content goes here.</p>
+        </div>
+      </main>
+    
+  
+</div>"
+`;

@@ -12,6 +12,7 @@ import './styles/mermaid.css';
 import './styles/code.css';
 import './styles/tables.css';
 import './styles/tasks.css';
+import './styles/frontmatter.css';
 import { syncThemeMenuToStore } from './menu/themeMenuSync';
 
 // Sync frontend theme changes back to the native menu registry.

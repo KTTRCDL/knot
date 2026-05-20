@@ -8,6 +8,7 @@ import { mermaidPlugin } from '../renderers/mermaid';
 import { shikiPlugin } from '../renderers/shiki';
 import { tablesPlugin } from '../renderers/tables';
 import { tasksPlugin } from '../renderers/tasks';
+import { frontmatterPlugin } from '../renderers/frontmatter';
 import styles from './Editor.module.css';
 
 /**
@@ -53,7 +54,8 @@ export function Editor({ initialContent, onChange }: EditorProps) {
         .use(mermaidPlugin)
         .use(shikiPlugin)
         .use(tablesPlugin)
-        .use(tasksPlugin);
+        .use(tasksPlugin)
+        .use(frontmatterPlugin);
     });
 
     crepe.on((listener) => {
