@@ -1934,7 +1934,7 @@ dependencies = [
 
 [[package]]
 name = "knot"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "dirs 5.0.1",
  "notify",
