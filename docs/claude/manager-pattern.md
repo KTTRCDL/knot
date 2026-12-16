@@ -1,6 +1,6 @@
 # The Manager Pattern (Claude Code workflow)
 
-This document is the canonical workflow Claude Code uses to develop KNOT. It mirrors the principles captured in your local memory (`~/.claude/projects/-Users-kttrcdl-project/memory/feedback_manager_pattern.md`) so future Claude Code sessions on a fresh machine can pick up the same pattern from the repo alone.
+This document is the canonical workflow Claude Code uses to develop KNOT. It mirrors the principles captured in your local memory (`~/.claude/projects/<project>/memory/feedback_manager_pattern.md`) so future Claude Code sessions on a fresh machine can pick up the same pattern from the repo alone.
 
 ## Roles
 

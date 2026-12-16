@@ -51,7 +51,7 @@ Direct pushes to `main` are **forbidden** (branch protection). All `main` update
 ## Commit conventions
 
 - **Subject:** Conventional Commits (`feat(scope):`, `fix(scope):`, `chore(scope):`, `docs(scope):`, `refactor(scope):`, `test(scope):`).
-- **Author:** must be `KTTRCDL <KTTRCDL@outlook.com>` (already set as repo-local git config).
+- **Author:** Use the repository owner’s GitHub username and privacy email address.
 - **AI co-authorship:** add `Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>` (or your equivalent identifier) at the bottom of the commit body.
 - **Body:** use a HEREDOC when the message has multiple paragraphs. Always pass `git commit -m "$(cat <<'EOF' ... EOF\n)"`.
 

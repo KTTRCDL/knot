@@ -8,7 +8,7 @@
 
 **Tech Stack:** Tauri 2.x · Rust (edition 2021) · React 18 · TypeScript 5 · Vite 5 · pnpm · Milkdown (`@milkdown/crepe`) · Zustand · Vitest + React Testing Library · `cargo test` · GitHub Actions
 
-**Working dir:** `/Users/kttrcdl/project/knot/` (the `docs/` subtree already exists; the Tauri scaffold creates everything else)
+**Working dir:** `~/project/knot/` (the `docs/` subtree already exists; the Tauri scaffold creates everything else)
 
 ---
 
@@ -104,7 +104,7 @@ Each module has one responsibility:
 - [ ] **Step 1:** Run pre-flight checks
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 node -v
 pnpm -v
 rustc --version
@@ -118,7 +118,7 @@ Expected: each command prints a version / path with no error. If any fails, inst
 - [ ] **Step 2:** Verify the directory layout
 
 ```bash
-ls /Users/kttrcdl/project/knot
+ls ~/project/knot
 ```
 
 Expected output: `docs` (and nothing else). If other files exist, stop and ask the manager — we need an empty-ish dir for `create-tauri-app`.
@@ -128,7 +128,7 @@ Expected output: `docs` (and nothing else). If other files exist, stop and ask t
 ### Task 0.2: Scaffold the Tauri project
 
 **Files:**
-- Modify everything in `/Users/kttrcdl/project/knot/` (Tauri scaffolds into the current directory)
+- Modify everything in `~/project/knot/` (Tauri scaffolds into the current directory)
 
 - [ ] **Step 1:** Scaffold
 
@@ -144,9 +144,9 @@ Expected: an interactive (or non-interactive with the args above) scaffold compl
 - [ ] **Step 2:** Merge the scaffold into the project
 
 ```bash
-rsync -av --exclude='docs' /tmp/knot-scaffold/ /Users/kttrcdl/project/knot/
+rsync -av --exclude='docs' /tmp/knot-scaffold/ ~/project/knot/
 rm -rf /tmp/knot-scaffold
-ls /Users/kttrcdl/project/knot/
+ls ~/project/knot/
 ```
 
 Expected: the knot directory now contains `package.json`, `src/`, `src-tauri/`, `docs/`, `index.html`, `vite.config.ts`, etc.
@@ -154,7 +154,7 @@ Expected: the knot directory now contains `package.json`, `src/`, `src-tauri/`, 
 - [ ] **Step 3:** Install dependencies
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm install
 ```
 
@@ -182,13 +182,13 @@ Expected: a Tauri window opens showing the default "Welcome to Tauri + React" sc
 - [ ] **Step 1:** Initialize git
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 git init -b main
 ```
 
 - [ ] **Step 2:** Write `LICENSE` (MIT)
 
-Create `/Users/kttrcdl/project/knot/LICENSE`:
+Create `~/project/knot/LICENSE`:
 
 ```
 MIT License
@@ -216,7 +216,7 @@ SOFTWARE.
 
 - [ ] **Step 3:** Write `README.md`
 
-Create `/Users/kttrcdl/project/knot/README.md`:
+Create `~/project/knot/README.md`:
 
 ````markdown
 # KNOT
@@ -253,7 +253,7 @@ The signed `.dmg` lands in `src-tauri/target/release/bundle/dmg/`.
 
 - [ ] **Step 4:** Verify `.gitignore` covers Rust + Node + macOS junk
 
-Check `/Users/kttrcdl/project/knot/.gitignore` already contains `node_modules`, `dist`, `target`, `*.app`. Add the following lines if missing:
+Check `~/project/knot/.gitignore` already contains `node_modules`, `dist`, `target`, `*.app`. Add the following lines if missing:
 
 ```
 .DS_Store
@@ -281,7 +281,7 @@ Expected: a commit on `main` with all scaffold files + LICENSE + README.
 - [ ] **Step 1:** Create public repo
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 gh repo create knot --public --source=. --remote=origin --description "KNOT is Not Only Typora — open-source vibe-coded Markdown editor for macOS." --push
 ```
 
@@ -326,7 +326,7 @@ Expected: 200 OK from the API.
 
 - [ ] **Step 1:** Write the CI workflow
 
-Create `/Users/kttrcdl/project/knot/.github/workflows/ci.yml`:
+Create `~/project/knot/.github/workflows/ci.yml`:
 
 ```yaml
 name: CI
@@ -390,7 +390,7 @@ jobs:
 
 - [ ] **Step 2:** Add npm scripts that CI calls
 
-Edit `/Users/kttrcdl/project/knot/package.json` — add these scripts to the `scripts` block:
+Edit `~/project/knot/package.json` — add these scripts to the `scripts` block:
 
 ```json
 {
@@ -409,14 +409,14 @@ Edit `/Users/kttrcdl/project/knot/package.json` — add these scripts to the `sc
 - [ ] **Step 3:** Install ESLint + Vitest
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm add -D eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-plugin-react-hooks eslint-plugin-react-refresh
 pnpm add -D vitest @testing-library/react @testing-library/jest-dom jsdom @types/jsdom
 ```
 
 - [ ] **Step 4:** Create `eslint.config.js`
 
-Create `/Users/kttrcdl/project/knot/eslint.config.js`:
+Create `~/project/knot/eslint.config.js`:
 
 ```js
 import tsParser from '@typescript-eslint/parser';
@@ -451,7 +451,7 @@ export default [
 
 - [ ] **Step 5:** Create `vitest.config.ts`
 
-Create `/Users/kttrcdl/project/knot/vitest.config.ts`:
+Create `~/project/knot/vitest.config.ts`:
 
 ```ts
 import { defineConfig } from 'vitest/config';
@@ -467,7 +467,7 @@ export default defineConfig({
 });
 ```
 
-Create `/Users/kttrcdl/project/knot/src/__tests__/setup.ts`:
+Create `~/project/knot/src/__tests__/setup.ts`:
 
 ```ts
 import '@testing-library/jest-dom/vitest';
@@ -476,7 +476,7 @@ import '@testing-library/jest-dom/vitest';
 - [ ] **Step 6:** Run all CI checks locally
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm typecheck
 pnpm lint
 pnpm test -- --run
@@ -524,7 +524,7 @@ EOF
 - [ ] **Step 1:** Install Crepe and its peer deps
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm add @milkdown/crepe @milkdown/core @milkdown/ctx @milkdown/utils @milkdown/transformer @milkdown/preset-commonmark @milkdown/preset-gfm @milkdown/theme-nord
 ```
 
@@ -547,7 +547,7 @@ Expected: clean install.
 
 - [ ] **Step 1:** Write the failing test
 
-Create `/Users/kttrcdl/project/knot/src/editor/__tests__/Editor.test.tsx`:
+Create `~/project/knot/src/editor/__tests__/Editor.test.tsx`:
 
 ```tsx
 import { render, screen } from '@testing-library/react';
@@ -565,7 +565,7 @@ describe('Editor', () => {
 - [ ] **Step 2:** Run the test (should fail — Editor doesn't exist)
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm test -- --run Editor
 ```
 
@@ -581,7 +581,7 @@ Expected: FAIL — `Cannot find module '../Editor'`.
 
 - [ ] **Step 1:** Implement minimal Editor with Crepe
 
-Create `/Users/kttrcdl/project/knot/src/editor/Editor.tsx`:
+Create `~/project/knot/src/editor/Editor.tsx`:
 
 ```tsx
 import { useEffect, useRef } from 'react';
@@ -622,7 +622,7 @@ export function Editor({ initialContent, onChange }: EditorProps) {
 }
 ```
 
-Create `/Users/kttrcdl/project/knot/src/editor/Editor.module.css`:
+Create `~/project/knot/src/editor/Editor.module.css`:
 
 ```css
 .editor {
@@ -659,7 +659,7 @@ git commit -m "feat(editor): add milkdown crepe editor component"
 
 - [ ] **Step 1:** Rewrite `App.tsx`
 
-Replace `/Users/kttrcdl/project/knot/src/App.tsx` with:
+Replace `~/project/knot/src/App.tsx` with:
 
 ```tsx
 import { useState } from 'react';
@@ -682,7 +682,7 @@ export default function App() {
 
 - [ ] **Step 2:** Replace `App.css` with `App.module.css`
 
-Delete `/Users/kttrcdl/project/knot/src/App.css`. Create `/Users/kttrcdl/project/knot/src/App.module.css`:
+Delete `~/project/knot/src/App.css`. Create `~/project/knot/src/App.module.css`:
 
 ```css
 .app {
@@ -721,7 +721,7 @@ git commit -m "feat(app): mount editor in app shell"
 - [ ] **Step 1:** Install
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm add zustand
 ```
 
@@ -734,7 +734,7 @@ pnpm add zustand
 
 - [ ] **Step 1:** Write failing tests
 
-Create `/Users/kttrcdl/project/knot/src/state/__tests__/document.test.ts`:
+Create `~/project/knot/src/state/__tests__/document.test.ts`:
 
 ```ts
 import { describe, it, expect, beforeEach } from 'vitest';
@@ -794,7 +794,7 @@ Expected: FAIL — cannot import `../document`.
 
 - [ ] **Step 1:** Write the store
 
-Create `/Users/kttrcdl/project/knot/src/state/document.ts`:
+Create `~/project/knot/src/state/document.ts`:
 
 ```ts
 import { create } from 'zustand';
@@ -851,7 +851,7 @@ git commit -m "feat(state): zustand document store with dirty tracking"
 
 - [ ] **Step 1:** Use the store
 
-Replace `/Users/kttrcdl/project/knot/src/App.tsx`:
+Replace `~/project/knot/src/App.tsx`:
 
 ```tsx
 import { useEffect } from 'react';
@@ -908,13 +908,13 @@ git commit -m "feat(app): wire document store into shell"
 - [ ] **Step 1:** Add `tauri-plugin-dialog` and `tauri-plugin-fs`
 
 ```bash
-cd /Users/kttrcdl/project/knot/src-tauri
+cd ~/project/knot/src-tauri
 cargo add tauri-plugin-dialog tauri-plugin-fs
 ```
 
 - [ ] **Step 2:** Register plugins in `lib.rs`
 
-Edit `/Users/kttrcdl/project/knot/src-tauri/src/lib.rs`. Find the `tauri::Builder::default()` chain and add the plugins:
+Edit `~/project/knot/src-tauri/src/lib.rs`. Find the `tauri::Builder::default()` chain and add the plugins:
 
 ```rust
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -931,7 +931,7 @@ pub fn run() {
 - [ ] **Step 3:** Build to verify
 
 ```bash
-cd /Users/kttrcdl/project/knot/src-tauri
+cd ~/project/knot/src-tauri
 cargo build
 ```
 
@@ -940,7 +940,7 @@ Expected: builds. May take a minute.
 - [ ] **Step 4:** Commit
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 git add src-tauri/
 git commit -m "feat(tauri): add dialog + fs plugins"
 ```
@@ -955,7 +955,7 @@ git commit -m "feat(tauri): add dialog + fs plugins"
 
 - [ ] **Step 1:** Create the module skeleton
 
-Create `/Users/kttrcdl/project/knot/src-tauri/src/commands/mod.rs`:
+Create `~/project/knot/src-tauri/src/commands/mod.rs`:
 
 ```rust
 pub mod fs;
@@ -963,7 +963,7 @@ pub mod fs;
 
 - [ ] **Step 2:** Write failing tests in `fs.rs`
 
-Create `/Users/kttrcdl/project/knot/src-tauri/src/commands/fs.rs`:
+Create `~/project/knot/src-tauri/src/commands/fs.rs`:
 
 ```rust
 use std::path::{Path, PathBuf};
@@ -1042,7 +1042,7 @@ mod tests {
 
 - [ ] **Step 3:** Add `tokio` and `tempfile` to Cargo.toml
 
-Edit `/Users/kttrcdl/project/knot/src-tauri/Cargo.toml`:
+Edit `~/project/knot/src-tauri/Cargo.toml`:
 
 In `[dependencies]`, add (or confirm present):
 
@@ -1059,7 +1059,7 @@ tokio = { version = "1", features = ["fs", "rt-multi-thread", "macros", "test-ut
 
 - [ ] **Step 4:** Reference the module from `lib.rs`
 
-Add to the top of `/Users/kttrcdl/project/knot/src-tauri/src/lib.rs`:
+Add to the top of `~/project/knot/src-tauri/src/lib.rs`:
 
 ```rust
 mod commands;
@@ -1068,7 +1068,7 @@ mod commands;
 - [ ] **Step 5:** Run tests
 
 ```bash
-cd /Users/kttrcdl/project/knot/src-tauri
+cd ~/project/knot/src-tauri
 cargo test
 ```
 
@@ -1077,7 +1077,7 @@ Expected: PASS — all 4 fs tests.
 - [ ] **Step 6:** Commit
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 git add src-tauri/
 git commit -m "feat(tauri/fs): atomic read_file + write_file commands with tests"
 ```
@@ -1092,7 +1092,7 @@ git commit -m "feat(tauri/fs): atomic read_file + write_file commands with tests
 
 - [ ] **Step 1:** Register commands in the `invoke_handler!`
 
-Edit `/Users/kttrcdl/project/knot/src-tauri/src/lib.rs`:
+Edit `~/project/knot/src-tauri/src/lib.rs`:
 
 ```rust
 mod commands;
@@ -1113,7 +1113,7 @@ pub fn run() {
 
 - [ ] **Step 2:** Grant capability permissions
 
-Edit `/Users/kttrcdl/project/knot/src-tauri/capabilities/default.json`. Find the `permissions` array and add:
+Edit `~/project/knot/src-tauri/capabilities/default.json`. Find the `permissions` array and add:
 
 ```json
 "core:default",
@@ -1140,7 +1140,7 @@ The full file should look approximately like:
 - [ ] **Step 3:** Verify build
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm tauri build --no-bundle
 ```
 
@@ -1164,7 +1164,7 @@ git commit -m "feat(tauri): register fs commands + grant dialog/fs capabilities"
 
 - [ ] **Step 1:** Write failing tests
 
-Create `/Users/kttrcdl/project/knot/src/io/__tests__/io.test.ts`:
+Create `~/project/knot/src/io/__tests__/io.test.ts`:
 
 ```ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -1242,13 +1242,13 @@ Expected: FAIL — `Cannot find module '../io'`.
 - [ ] **Step 1:** Install plugin dialog client
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm add @tauri-apps/plugin-dialog @tauri-apps/plugin-fs
 ```
 
 - [ ] **Step 2:** Write `io.ts`
 
-Create `/Users/kttrcdl/project/knot/src/io/io.ts`:
+Create `~/project/knot/src/io/io.ts`:
 
 ```ts
 import { invoke } from '@tauri-apps/api/core';
@@ -1308,7 +1308,7 @@ git commit -m "feat(io): tauri command wrappers with tests"
 
 - [ ] **Step 1:** Write failing tests
 
-Create `/Users/kttrcdl/project/knot/src/state/__tests__/actions.test.ts`:
+Create `~/project/knot/src/state/__tests__/actions.test.ts`:
 
 ```ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -1391,7 +1391,7 @@ Expected: FAIL — module not found.
 
 - [ ] **Step 3:** Implement actions
 
-Create `/Users/kttrcdl/project/knot/src/state/actions.ts`:
+Create `~/project/knot/src/state/actions.ts`:
 
 ```ts
 import { useDocumentStore } from './document';
@@ -1446,7 +1446,7 @@ git commit -m "feat(state): newDoc/openDoc/saveDoc actions with tests"
 
 - [ ] **Step 1:** Create menu module
 
-Create `/Users/kttrcdl/project/knot/src-tauri/src/menu.rs`:
+Create `~/project/knot/src-tauri/src/menu.rs`:
 
 ```rust
 use tauri::menu::{Menu, MenuBuilder, MenuItem, SubmenuBuilder, PredefinedMenuItem};
@@ -1513,7 +1513,7 @@ pub fn handle_menu_event(app: &AppHandle, id: &str) {
 
 - [ ] **Step 2:** Wire menu in `lib.rs`
 
-Edit `/Users/kttrcdl/project/knot/src-tauri/src/lib.rs`:
+Edit `~/project/knot/src-tauri/src/lib.rs`:
 
 ```rust
 mod commands;
@@ -1544,7 +1544,7 @@ pub fn run() {
 - [ ] **Step 3:** Build to verify
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm tauri build --no-bundle
 ```
 
@@ -1567,7 +1567,7 @@ git commit -m "feat(tauri/menu): native macos menu bar with file + view menus"
 
 - [ ] **Step 1:** Write failing test
 
-Create `/Users/kttrcdl/project/knot/src/menu/__tests__/menuEvents.test.ts`:
+Create `~/project/knot/src/menu/__tests__/menuEvents.test.ts`:
 
 ```ts
 import { describe, it, expect, vi } from 'vitest';
@@ -1620,7 +1620,7 @@ Expected: FAIL.
 
 - [ ] **Step 3:** Implement
 
-Create `/Users/kttrcdl/project/knot/src/menu/menuEvents.ts`:
+Create `~/project/knot/src/menu/menuEvents.ts`:
 
 ```ts
 import { listen } from '@tauri-apps/api/event';
@@ -1660,7 +1660,7 @@ git commit -m "feat(menu): frontend menu event dispatcher with tests"
 
 - [ ] **Step 1:** Update App.tsx
 
-Replace `/Users/kttrcdl/project/knot/src/App.tsx`:
+Replace `~/project/knot/src/App.tsx`:
 
 ```tsx
 import { useEffect, useState } from 'react';
@@ -1716,7 +1716,7 @@ export default function App() {
 
 - [ ] **Step 2:** Update App.module.css
 
-Replace `/Users/kttrcdl/project/knot/src/App.module.css`:
+Replace `~/project/knot/src/App.module.css`:
 
 ```css
 .app {
@@ -1762,7 +1762,7 @@ Replace `/Users/kttrcdl/project/knot/src/App.module.css`:
 
 - [ ] **Step 1:** Tokens (shared variables)
 
-Create `/Users/kttrcdl/project/knot/src/styles/tokens.css`:
+Create `~/project/knot/src/styles/tokens.css`:
 
 ```css
 :root {
@@ -1779,7 +1779,7 @@ Create `/Users/kttrcdl/project/knot/src/styles/tokens.css`:
 
 - [ ] **Step 2:** Light theme
 
-Create `/Users/kttrcdl/project/knot/src/styles/theme-light.css`:
+Create `~/project/knot/src/styles/theme-light.css`:
 
 ```css
 :root,
@@ -1798,7 +1798,7 @@ Create `/Users/kttrcdl/project/knot/src/styles/theme-light.css`:
 
 - [ ] **Step 3:** Dark theme
 
-Create `/Users/kttrcdl/project/knot/src/styles/theme-dark.css`:
+Create `~/project/knot/src/styles/theme-dark.css`:
 
 ```css
 :root[data-theme="dark"] {
@@ -1830,7 +1830,7 @@ Create `/Users/kttrcdl/project/knot/src/styles/theme-dark.css`:
 
 - [ ] **Step 4:** Typography
 
-Create `/Users/kttrcdl/project/knot/src/styles/typography.css`:
+Create `~/project/knot/src/styles/typography.css`:
 
 ```css
 body {
@@ -1863,7 +1863,7 @@ body {
 
 - [ ] **Step 5:** Wire styles in `main.tsx`
 
-Edit `/Users/kttrcdl/project/knot/src/main.tsx`. Replace any existing CSS imports with:
+Edit `~/project/knot/src/main.tsx`. Replace any existing CSS imports with:
 
 ```tsx
 import React from 'react';
@@ -1893,7 +1893,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 - [ ] **Step 1:** Failing test
 
-Create `/Users/kttrcdl/project/knot/src/styles/__tests__/theme.test.ts`:
+Create `~/project/knot/src/styles/__tests__/theme.test.ts`:
 
 ```ts
 import { describe, it, expect, beforeEach } from 'vitest';
@@ -1938,7 +1938,7 @@ Expected: FAIL.
 
 - [ ] **Step 3:** Implement
 
-Create `/Users/kttrcdl/project/knot/src/styles/theme.ts`:
+Create `~/project/knot/src/styles/theme.ts`:
 
 ```ts
 export type Theme = 'system' | 'light' | 'dark';
@@ -1974,7 +1974,7 @@ export function restoreThemeFromStorage(): void {
 
 - [ ] **Step 4:** Restore on startup
 
-Edit `/Users/kttrcdl/project/knot/src/main.tsx`. Add right before the `ReactDOM.createRoot(...)` call:
+Edit `~/project/knot/src/main.tsx`. Add right before the `ReactDOM.createRoot(...)` call:
 
 ```tsx
 import { restoreThemeFromStorage } from './styles/theme';
@@ -2017,7 +2017,7 @@ git commit -m "feat(theme): css-variable themes + toggle + cycle persistence"
 
 - [ ] **Step 1:** Update the conf
 
-Edit `/Users/kttrcdl/project/knot/src-tauri/tauri.conf.json`:
+Edit `~/project/knot/src-tauri/tauri.conf.json`:
 
 ```json
 {
@@ -2064,7 +2064,7 @@ Edit `/Users/kttrcdl/project/knot/src-tauri/tauri.conf.json`:
 - [ ] **Step 2:** Verify the icons exist (Tauri scaffold ships placeholders)
 
 ```bash
-ls /Users/kttrcdl/project/knot/src-tauri/icons/
+ls ~/project/knot/src-tauri/icons/
 ```
 
 Expected: see `icon.icns`, `icon.png`, plus various size PNGs. If `icon.icns` is missing, leave as-is and use just `icon.png` in the bundle config.
@@ -2078,7 +2078,7 @@ Expected: see `icon.icns`, `icon.png`, plus various size PNGs. If `icon.icns` is
 
 - [ ] **Step 1:** Write the release workflow
 
-Create `/Users/kttrcdl/project/knot/.github/workflows/release.yml`:
+Create `~/project/knot/.github/workflows/release.yml`:
 
 ```yaml
 name: Release
@@ -2127,7 +2127,7 @@ Note: this builds **unsigned** binaries. Code signing + notarization is deferred
 - [ ] **Step 1:** Full build
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 pnpm tauri build
 ```
 
@@ -2155,7 +2155,7 @@ Manual verification checklist:
 - [ ] **Step 1:** Commit release config
 
 ```bash
-cd /Users/kttrcdl/project/knot
+cd ~/project/knot
 git add -A
 git commit -m "release: v0.0.1 — m1 foundation"
 ```
